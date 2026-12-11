@@ -60,7 +60,7 @@ def main():
     top.set_xlim(-1, len(ranked))
     top.set_ylim(0, max(ys) + 1.9)
     top.set_xticks([0, 7, 19, 39, 59, 72], ['1', '8', '20', '40', '60', '73'])
-    top.set_xlabel('old scenes, ranked by losses to the 26 Extension 1 edits', color=INK2)
+    top.set_xlabel('old scenes, ranked by losses to the 26 earlier edits', color=INK2)
     top.set_ylabel('losses to 24\nnew edits', color=INK2)
     s3 = a['S3_concentration']
     yb = max(ys[:8]) + 0.7

@@ -1,0 +1,94 @@
+{
+  "label": "POST-HOC analyses (not pre-registered), written 2026-12-10 in response to reviews",
+  "a_error_shift_mm": {
+    "first_audit_candidate_a": {
+      "median": 0.16,
+      "q1": -2.17,
+      "q3": 3.59,
+      "n": 120
+    },
+    "first_audit_candidate_b": {
+      "median": -1.36,
+      "q1": -6.08,
+      "q3": 1.38,
+      "n": 120
+    },
+    "ext1_audit_candidate_a": {
+      "median": -0.07,
+      "q1": -2.89,
+      "q3": 2.38,
+      "n": 90
+    },
+    "ext1_audit_candidate_b": {
+      "median": -0.64,
+      "q1": -4.67,
+      "q3": 1.13,
+      "n": 90
+    }
+  },
+  "b_budget_detection": {
+    "n_lossy_test_edits": 20,
+    "budgets": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "history": [
+      5,
+      14,
+      15,
+      19
+    ],
+    "greedy_coverage": [
+      5,
+      15,
+      16,
+      19
+    ],
+    "margin": [
+      3,
+      9,
+      13,
+      14
+    ],
+    "uniform_expected_rate": [
+      0.0664,
+      0.2183,
+      0.3613,
+      0.5569
+    ]
+  },
+  "c_leave_one_parameter_out": {
+    "approach_height": {
+      "n_train_edits": 16,
+      "n_test_lossy_edits": 3,
+      "detected": 2
+    },
+    "grasp_position_tolerance": {
+      "n_train_edits": 19,
+      "n_test_lossy_edits": 3,
+      "detected": 2
+    },
+    "gripper_dwell": {
+      "n_train_edits": 20,
+      "n_test_lossy_edits": 4,
+      "detected": 2
+    },
+    "lift_height": {
+      "n_train_edits": 21,
+      "n_test_lossy_edits": 8,
+      "detected": 6
+    },
+    "position_tolerance": {
+      "n_train_edits": 20,
+      "n_test_lossy_edits": 7,
+      "detected": 7
+    },
+    "stability_duration": {
+      "n_train_edits": 24,
+      "n_test_lossy_edits": 4,
+      "detected": 3
+    }
+  }
+}

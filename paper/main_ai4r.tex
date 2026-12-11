@@ -1,0 +1,195 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{amsmath}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{0}
+\newcommand{\TBD}[1]{\textbf{[TBD: #1]}}
+
+\title{Repair Without Regression? How Prior Experiments Shape AI-Proposed Robot Repairs}
+\author{
+    Anonymous Submission
+}
+\affiliations{
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\TBD{abstract}
+\end{abstract}
+
+\section{Introduction}
+A research assistant investigating a failed robot experiment can propose a controller change after inspecting the source and failure trace \citep{kuroki2026closedloop,xiao2026enpire,aphale2026selfrepair}. Past experiments supply additional evidence, including ready-made solutions. In our study, one model proposed lowering the lift height and relaxing the motion tolerance. The combination raised target success from 10/30 to 28/30. It also gained nine old successes and lost six, all outside an eight-scene regression suite built from earlier failures. A positive aggregate score and a passing small audit can therefore support a narrower claim than the researcher intended.
+
+We study two decisions in AI-assisted experimentation: which bounded repair a model proposes after seeing earlier results, and which previously successful scenes a researcher retests. Four models answered with and without a record of 50 earlier edits. On the panel summarized in that record, history-informed answers lost fewer old successes, but five of eight copied one earlier repair, so the comparison was partly in-sample. We therefore froze the seven resulting configurations and scored them on a fresh, pre-registered panel of 120 scenes (Table~\ref{tab:fresh}). \TBD{one-sentence fresh-panel result}. A second run of the unchanged controller in a different scene order measures how many apparent losses order alone produces: \TBD{noise floor}.
+
+\TBD{fresh-panel table placement}
+
+Across the study, every audited edit that improved the target lost some old successes, and the losses recurred on the same scenes. In a pre-registered test, eight scenes ranked by earlier losses detected a regression in 14 of 20 new edits, against 36\% expected for eight random scenes; in post-hoc comparisons on the same audits, greedy coverage of past losses detected 16 and the parent's placement margin 13. We contribute a replayable testbed with exact paired attribution, three pre-registered tests and a fresh-panel replication of AI-proposed repairs, and measurements of how prior experiments steer both proposals and retesting. We do not propose a new verifier or safety guarantee: regression testing, history-based test prioritization and paired evaluation are established tools, and all results concern one simulated skill.
+
+\section{Related Work}
+\paragraph{AI for research and repair.} Language-model systems now propose hypotheses, code and experiments \citep{lu2024aiscientist}, and human studies compare their ideas with experts' \citep{si2024ideas}. In robotics, Kuroki et al.\ refine closed-loop robot code with simulation feedback \citep{kuroki2026closedloop}, ENPIRE runs an agentic improvement loop on real robots \citep{xiao2026enpire}, and Aphale and Singh show that code-as-policy repair must be compared against resampling baselines \citep{aphale2026selfrepair}; we therefore make no claim about proposer quality and hold candidates fixed across tests. In software agents, Gao et al.\ bind evidence to exact code states \citep{gao2026looping}, Xu and Wu test whether passing validation discriminates a fix \citep{xu2026evidence}, and Zhang et al.\ compare verification designs in agent harnesses \citep{zhang2026verification}.
+
+\paragraph{Admission and regression.} Ma and Wu formalize update admission under evaluation budgets \citep{ma2026validation}; high-confidence and baseline-bootstrapped policy improvement admit a new policy only with evidence that it is not worse \citep{thomas2015hcpi,laroche2019spibb}. Losing previously correct behavior is studied as catastrophic forgetting \citep{kirkpatrick2017forgetting}, as per-example forgetting events \citep{toneva2019forgetting} and as negative flips between model versions \citep{yan2021pct}. Software regression testing prioritizes tests \citep{elbaum2002prioritization}, including by their history over past releases \citep{kim2002history}; prioritized replay and black-box safety validation likewise concentrate effort on informative or failure-prone cases \citep{schaul2016per,corso2021survey}. We measure these ideas with exactly replayed simulated scenes and AI-proposed controller edits.
+
+\section{Setup}
+\paragraph{Controller and evaluator.} We use Isaac Sim 6.2's scripted Franka pick-and-place controller \citep{nvidia2026franka} with CPU physics at 60\,Hz, one cube, a fixed place goal and an 1{,}800-step horizon. Scenes differ in pick radius and angle. Edits set six bounded high-level parameters, not code: approach height, lift height, motion and grasp convergence tolerances, stability duration and gripper dwell. Motion generation, scenes and the evaluator cannot be edited. Success $S(p,x)\in\{0,1\}$ for controller $p$ on scene $x$ is scored from simulator object state, independently of the controller's completion flag. The cube must be lifted above 7.58\,cm and the episode must end before the horizon; over 30 settling frames the cube must stay within 3.0\,cm of the goal, released and at rest. Four negative controls (no motion, no grasp, holding at the goal, one-step timeout) are all rejected.
+
+\paragraph{Directional outcomes.} For parent $p$, candidate $p'$ and old scenes $x\sim D_o$, let $L=\Pr[S(p,x)=1, S(p',x)=0]$ and $G=\Pr[S(p,x)=0, S(p',x)=1]$. Then $J_o(p')-J_o(p)=G-L$: an aggregate criterion constrains $G-L$, not $L$. The two come apart only when gains offset losses. We report losses, gains, the conditional loss $L/J_o(p)$ and the target change.
+
+\paragraph{Replay and order.} Resets within one process differ slightly, but a fixed ordered sequence of scenes reproduces exactly across processes and days: final errors and step counts match to the bit. All paired comparisons therefore share one scene order, and a ``loss'' is attributed to the edit conditional on that order. \TBD{noise-floor sentence for Setup}
+
+\paragraph{Failure and first repairs.} Development scenes were searched in documented, adaptive stages: twelve hand-specified scenes (36/36 successes); a radial grid of pick radii 0.35, 0.55 and 0.75\,m at angles from $-60^\circ$ to $60^\circ$ in $30^\circ$ steps (44/45); and a boundary ring at 0.80 and 0.85\,m (0/30). The first scene in manifest order that failed at least two of three resets became the target: radius 0.80\,m, angle $-60^\circ$. The arm stalls in the lift phase with 2.0\,cm residual error against a 1.5\,cm convergence tolerance and times out. A coding assistant inspected the controller source and failure traces and proposed two single-parameter repairs, hashed before execution: \textbf{A} lowers the lift height from 0.30 to 0.20\,m, and \textbf{B} relaxes the motion convergence tolerance from 0.015 to 0.025\,m. Being interactive, they are treated as fixed artifacts. We also drew 48 random edits, \emph{r01--r48}, each changing one or two parameters uniformly within their bounds.
+
+\paragraph{Panels.} Target scenes are drawn around the failure (radius $[0.79, 0.81]$\,m, angle $[-62^\circ, -58^\circ]$) and old scenes uniformly over the development workspace (radius $[0.35, 0.85]$\,m, angle $[-60^\circ, 60^\circ]$) outside a box around the target. The \emph{first audit} has 40 target and 120 old scenes; the \emph{reused panel} (30 target, 90 old; the parent solves 10 and 73) serves the candidate population, the loss-history test and the AI-proposal test; the \emph{fresh panel} (30 target, 90 old) is a new draw used only for the fresh-panel test. Each protocol, its scene manifests and its analysis script were hashed and pushed to a timestamped repository before its first rollout.
+
+\section{AI-Proposed Repairs}
+\paragraph{Proposals (pre-registered).} Claude Opus, Sonnet and Haiku~5.5 (Claude Code) and a GPT model (Codex CLI) each answered twice with a \emph{blind} prompt and twice with a \emph{history} prompt, in a fresh empty directory with tools disabled; a planned fifth agent was unavailable. Both prompts give the controller source, the parameter bounds, the failure, the scoring rule and the goal of fixing the failure without breaking solved scenes. The history prompt adds a table of the 50 earlier edits (A, B, r01--r48) with their gains and losses on the reused panel (Appendix~A). The 16 answers reduce to seven configurations.
+
+\paragraph{On the reused panel.} All seven configurations improved the target (by 5--20 of 20 parent failures) and lost 2--6 of the parent's 73 old successes. History answers lost fewer old successes per answer (2.9 against 4.6; permutation $p=0.02$) and gained more target scenes (18.4 against 10.8). But five of eight history answers copied seeded edit r44, the earlier edit that fixed the whole target with the fewest losses (2, against 16 for r14), and blind answers rediscovered A and B; only three configurations are new. Giving each distinct configuration equal weight instead gives 5.0 against 3.3 losses (post hoc). Because history prompts summarized outcomes on this panel, the comparison is partly in-sample.
+
+\paragraph{On the fresh panel (pre-registered).} \TBD{fresh-panel results paragraph}
+
+\paragraph{Noise floor.} \TBD{noise floor paragraph}
+
+\section{Which Old Scenes to Retest}
+\paragraph{Hypothesis (pre-registered).} In the 26-candidate population (A, B, r01--r24 on the reused panel), different edits broke the same old scenes: the 10 most-lost scenes, 14\% of parent successes, carried 42\% of the 163 losses. A protocol frozen before any new rollout predicted that, among 24 new seeded edits (r25--r48) with audit losses, an 8-scene \emph{history suite} (the scenes most often lost by the 26 earlier candidates) detects a loss more often than 8 scenes drawn uniformly from the parent's 73 old successes are expected to, with the 95\% bootstrap interval of the paired difference above zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ext2_ai4r}
+\caption{Loss-history test on 24 new edits. Top: losses per old scene, with scenes ranked by how often the 26 earlier edits lost them; the first eight form the history suite. Bottom: share of the 20 lossy new edits whose losses the suite detected, for the history suite as observed (Wilson 95\% interval) and a uniform suite as expected. Right: paired difference, bootstrap 95\% interval.}
+\label{fig:ext2}
+\end{figure}
+
+\paragraph{Result.} Twenty new edits lost old successes, 97 in all, including all 11 that improved the target. The history suite detected a loss in 14 of the 20, against 36\% expected for a uniform suite: a difference of $+0.34$ [0.16, 0.51], so the hypothesis is supported (Figure~\ref{fig:ext2}). With four scenes the rates are 0.60 and 0.22, and a third of all new losses (31/97) fell on the eight history scenes. The one uniform suite we drew detected 7 of 20 (exact McNemar $p=0.09$). On the AI-proposed configurations, a history suite built from all 50 earlier edits detected 6 of 7 lossy configurations against 39\% expected ($+0.47$ [0.12, 0.68]); on the three new ones it detected two, too few to test.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Old scenes retested & 1 & 4 & 8 & 16 \\
+\midrule
+History (past loss count) & 5 & 14 & 15 & 19 \\
+Greedy coverage of past losses & 5 & 15 & 16 & 19 \\
+Parent placement margin & 3 & 9 & 13 & 14 \\
+Uniform, expected & 1.3 & 4.4 & 7.2 & 11.1 \\
+\bottomrule
+\end{tabular}
+\caption{Post-hoc detection budgets: of the 20 lossy new edits, how many lose at least one of the first $k$ ranked old successes, read from the full audit. Rankings use only the 26 earlier edits and the parent. The pre-registered suite batch, run in a different scene order, detected 14 at $k=8$.}
+\label{tab:budget}
+\end{table}
+
+\paragraph{Baselines and transfer (post hoc).} Table~\ref{tab:budget} compares rankings that use only the 26 earlier edits. Greedy coverage of past losses matches or slightly exceeds the history count, and both beat the parent's placement margin, which ranked lost scenes well on the first audit (AUC 0.81) but at chance on the reused panel (0.49). To probe transfer across edit types, we rebuilt the 8-scene suite from earlier edits that did not touch a given parameter and tested it on new lossy edits that did: it detected 2/3 for approach height, 2/3 for grasp tolerance, 2/4 for gripper dwell, 6/8 for lift height, 7/7 for motion tolerance and 3/4 for stability duration. Different knobs mostly break the same near-threshold placements, so these counts show transfer across parameters of one controller, not across tasks.
+
+\paragraph{Admission.} Used as a zero-loss gate, the history suite admitted one new edit, with 2 audit losses, where the uniform suite admitted seven with 28; because no edit improved the target without a loss, it also rejected 9 of the 10 edits that improved the aggregate (Table~\ref{tab:gates2}). Under the predeclared 5\% tolerance (at most three of 73 losses), the suite flags four of the five AI configurations over tolerance and both within it; the one it misses loses six. Detecting a loss and selecting an admissible repair are different objectives.
+
+\section{How a First Audit Can Mislead}
+\paragraph{Development pilot.} Both first repairs fixed the target on all three resets. Of the 72 old development labels, 44 are parent successes; A lost 4 and gained 10 (net $+6$), and B lost 1 and gained 13 (net $+12$), so aggregate admission accepts both and preservation rejects both. Most gains, however, came from the target's own failure family: 9 of A's and 12 of B's are other 0.80\,m scenes with the same lift stall.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_audit_map}
+\caption{Paired first-audit outcomes by pick angle and radius. Each marker is one scene. Losses (red) lie in the workspace interior, far from the repaired boundary target (box at upper left). Most scenes that both controllers fail lie beyond 0.80\,m.}
+\label{fig:map}
+\end{figure}
+
+\input{audit_table}
+
+\paragraph{First audit.} On 160 fresh scenes, with gate decisions written to disk 22\,s before the first audit rollout, the compensation did not replicate (Table~\ref{tab:audit}). A reached 26/40 target scenes and B 38/40, from 15/40, but A lost 8 and gained 4 old successes (net $-4$) and B lost 5 and gained 4 (net $-1$). The losses lie in the interior, at radii 0.36--0.73\,m (Figure~\ref{fig:map}); all are placement regressions in which the parent's errors of 1.3--3.0\,cm become 3.0--4.7\,cm. The development panel had 9 of its 24 old scenes at 0.80\,m or beyond, against 10 of 120 under uniform sampling: a panel built around the repaired failure inflates compensating gains, exactly when aggregate admission tolerates losses.
+
+\paragraph{Gates.} Each rule spends 24 rollouts per candidate on a separate validation draw. \emph{Aggregate} uses 4 target and 8 old pairs and admits if the target net change is positive and the old net change is at least zero; \emph{preservation} also requires zero old losses; \emph{target-only} uses 12 target pairs and admits if the target improves. Among admitted candidates, target-only delivers the one with most validation target successes and the mixed gates the one with most total validation successes, ties broken by proposal order; a rejection keeps the parent. On the first audit, aggregate and preservation rejected both repairs, and target-only delivered B. In the 26-candidate population, target-only admitted all ten target improvers (61 old losses), aggregate five and preservation four, every one with audit losses (Table~\ref{tab:gates2}).
+
+\input{combined_gate_table}
+
+\paragraph{A and B on a second draw.} On the reused panel their target gains replicate (from 10/30 to 15/30 and 27/30), and so does the conditional loss: 8.2\% and 5.5\%, against 7.5\% and 4.7\% on the first audit. The sign of the old net change does not: A and B now gain 8 and 7 old scenes against 6 and 4 losses (net $+2$ and $+3$), mostly interior parent failures just outside the 3\,cm tolerance, of which this draw has 8 among 90 and the first audit 4 among 120. The paired final-error shift is small and centred near zero (median $+0.16$ and $-1.36$\,mm on the first audit; Appendix~B): losses and gains are near-threshold flips.
+
+\section{Discussion and Limitations}
+\TBD{discussion bullets}
+
+These observations come from one robot, one task and one repair context. The two first repairs were proposed interactively, the candidate populations are random edits, and the AI-proposal test samples four models twice per prompt, without simulator access, yielding three new configurations. Parameter edits to a scripted controller are neither code changes nor learned-policy updates, no sequence of admitted updates is simulated, and simulation says nothing about physical safety. We make no claim about agent competence, which gate is better in general, or whether loss histories transfer to other skills.
+
+\paragraph{Reproducibility.} An anonymized artifact, released after review, contains the runner, scene manifests, all rollout records, agent prompts and transcripts, frozen protocols and hashes, and scripts for every table and figure. Appendices give the agent protocol, the fresh-panel protocol and the post-hoc checks.
+
+\bibliography{refs}
+
+\appendix
+\section{Appendix A: AI-Proposal Protocol}
+\paragraph{Protocol.} The protocol, both prompts, the agent list, the exclusion and deduplication rules and the analysis script were hashed and pushed before the first agent call; the answers and full transcripts were hashed and pushed before the first rollout. Each agent received one prompt on standard input in a fresh, empty directory with its tools disabled (Claude Code with an empty tool list; the Codex CLI in a read-only sandbox with shell and other tools disabled). No transcript contains a tool call, and all 16 answers were valid on the first attempt. A planned Gemini CLI agent was excluded under the frozen rule because the service rejected the account tier; its failed attempts are recorded.
+
+\paragraph{Prompts.} Both prompts give the system (Isaac Sim, Franka, CPU physics, cube and goal), the six parameters with current values and allowed ranges, the full controller source, the target failure (radius 0.80\,m, angle $-60^\circ$, a lift-phase timeout at 2.03\,cm error against the 1.5\,cm tolerance), the development success record, the scoring rule, and the goal: fix the failure without breaking scenes the controller already solves, to be tested near the failure and across the workspace. The answer is a JSON object with the overrides, a rationale and an expected risk. The \emph{history} prompt adds a table of the 50 earlier edits with their target gains and losses and their old-scene losses and gains on the reused panel, the ten most often broken old scenes, and two facts: every target improver broke at least one old success, and most losses left the cube 3.0--4.7\,cm from the goal. Each agent answered each prompt twice, in independent sessions (Table~\ref{tab:agents}). Identical answers were run once (Table~\ref{tab:agentedits}).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+Agent & Harness & Blind prompt (2 answers) & History prompt (2 answers) \\
+\midrule
+Claude Opus 5.5 & Claude Code & lift 0.15; lift 0.15 & copy of r44; copy of r44 \\
+Claude Sonnet 5.5 & Claude Code & lift 0.15; lift 0.20 + tol.\ 0.022 & copy of r44; copy of r44 \\
+Claude Haiku 5.5 & Claude Code & lift 0.20 (= A); tol.\ 0.022 & tol.\ 0.033 (= r04); copy of r44 \\
+GPT & Codex CLI & tol.\ 0.025 (= B); tol.\ 0.025 (= B) & tol.\ 0.022; tol.\ 0.022 \\
+\bottomrule
+\end{tabular}
+\caption{The 16 valid answers. ``tol.'' is the motion convergence tolerance (m), ``lift'' the lift height (m); r44 sets the tolerance to 0.030 and the grasp tolerance to 0.019. A, B, r04 and r44 are earlier audited edits.}
+\label{tab:agents}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+Distinct edit & Same as & Target & Old lost & Old gained & Lost on suite & Detected & Uniform exp. \\
+\midrule
+Parent & -- & 10 & -- & -- & -- & -- & -- \\
+lift 0.15 & new & 15 & 4 & 8 & 1 & yes & 0.38 \\
+tol.\ 0.030, grasp 0.019 & r44 & 30 & 2 & 8 & 2 & yes & 0.21 \\
+lift 0.20, tol.\ 0.022 & new & 28 & 6 & 9 & 0 & no & 0.51 \\
+lift 0.20 & A & 15 & 6 & 8 & 3 & yes & 0.51 \\
+tol.\ 0.022 & new & 24 & 5 & 6 & 3 & yes & 0.45 \\
+tol.\ 0.033 & r04 & 29 & 3 & 9 & 2 & yes & 0.30 \\
+tol.\ 0.025 & B & 27 & 4 & 7 & 2 & yes & 0.38 \\
+\bottomrule
+\end{tabular}
+\caption{The 7 distinct AI-proposed configurations on the reused panel (30 target, 90 old; the parent solves 10 and 73). Target: target successes of 30; old lost: of the parent's 73 old successes; old gained: of its 17 old failures. Lost on suite: losses among the 8-scene history suite, the old successes most often lost by the 50 earlier edits; detected: at least one such loss; uniform exp.: detection probability expected for 8 uniformly drawn old successes.}
+\label{tab:agentedits}
+\end{table*}
+
+\paragraph{Secondary results (frozen).} With 4 scenes the history suite detected 5 of 7 lossy configurations (uniform expectation 0.22; difference $+0.50$ [0.15, 0.81]). The 8-scene suite from the 26-candidate population detected 5 of 7 ($+0.32$ [$-0.05$, 0.66]). Of the 30 losses, 13 (43\%) fell on the 8 history scenes, against 11\% expected if losses were uniform. Mean conditional loss among target improvers was 5.9\% for AI configurations and 7.1\% for the 21 earlier random or interactive improvers.
+
+\paragraph{Stated risks (descriptive).} History-prompted answers named the observed failure mode: releasing up to 3\,cm off target leaves the cube just outside the goal. None of the four blind lift-only answers anticipated losing old placements (one gave no risk statement), and one expected passing scenes to be ``largely unaffected''; these edits lost 4 to 6 old successes.
+
+\section{Appendix B: Fresh-Panel Protocol}
+\TBD{fresh-panel appendix}
+
+\section{Appendix C: Post-hoc Checks}
+These analyses were not pre-registered.
+
+\paragraph{Replay of copied edits.} Each of the four AI configurations identical to an earlier edit reproduced that edit's audit run on all 120 labels, with identical final errors and step counts, in a separate process one to three days later. The AI-proposal parent likewise reproduced the 26-candidate population's parent on all 120 labels.
+
+\paragraph{Leave-own-out and new edits.} Rebuilding the history suite without each copy's own earlier edit (same ranking and tie-break) leaves detection at 6 of 7 ($+0.47$ [0.12, 0.69]); every copy also broke a scene that many other earlier edits broke. On the 3 new configurations alone the suite detected 2 (expected 0.45; $+0.22$ [$-0.51$, 0.62]).
+
+\paragraph{Parent margin.} Define the margin of a parent success as 3.0\,cm minus the parent's final placement error. On the first audit (13 losses), margin ranked lost scenes well (AUC 0.81), and the 20\% least-margin parent successes held 62\% of losses. In the 26-candidate population (163 losses), margin was at chance (AUC 0.49), and the 20\% least-margin successes held 24\% of losses.
+
+\paragraph{Run order in the loss-history test.} Suite batches ran scenes in a different order from the audit; the parent kept all 16 shared outcomes, but candidate outcomes flipped on 17 of 384 near-threshold labels. Reading detection from the audit gives 15 of 20 instead of 14 of 20. The AI-proposal and fresh-panel tests read every comparison from one shared order.
+
+\paragraph{Continuous placement error.} Pairing every old scene, including parent failures, the median [first, third quartile] final-error shift (candidate minus parent) on the first audit's 120 old scenes was $+0.16$ [$-2.17$, $+3.59$]\,mm for A and $-1.36$ [$-6.08$, $+1.38$]\,mm for B; on the reused panel's 90 old scenes it was $-0.07$ [$-2.89$, $+2.38$] and $-0.64$ [$-4.67$, $+1.13$]. A near-zero median can coexist with a tail of newly unsuccessful placements.
+
+\paragraph{Budget baselines.} History ranks the 73 parent successes by loss count over the 26 earlier edits, with the frozen tie-break. Greedy coverage repeatedly adds the scene that detects the most not-yet-detected earlier edits, breaking ties by history rank. Margin ranks parent successes closest to the 3\,cm threshold first. Exact uniform detection rates are 6.6\%, 21.8\%, 36.1\% and 55.7\% at 1, 4, 8 and 16 scenes (Table~\ref{tab:budget} gives them as expected counts of 20).
+
+\end{document}
