@@ -1,0 +1,90 @@
+{
+ "frozen_local": "2026-12-10T18:10:03.878512-08:00",
+ "note": "Extension 4 materials hashed before any Extension 4 rollout.",
+ "files": [
+  {
+   "path": "outputs\\robot_repair_study\\extension4_protocol.md",
+   "sha256": "e63f261c9f7b505097e9508ef6df21083acba82de77e204d8bd800461b26be80"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\make_ext4_materials.py",
+   "sha256": "bcd70545fa196c7ab64a1966269984766d82a7c6d919e2be94ac15fee220e54f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext4_audit_scenes.json",
+   "sha256": "1cc3648899499f6a7df726fa3943ca6a8cf3a57cb894aae68810b47abc49ec28"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext4_audit_scenes_order2.json",
+   "sha256": "ad1e77d680aedd6b6bf64f743df667913205dcf8dbb2256f53a2421ad239fe8f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext4.py",
+   "sha256": "f5118ce0780a14ab642d369e8d5fa6caf94fadd81b9a1e1fc68d70f85a9ad09c"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext3.py",
+   "sha256": "388ba14fca0cd534ce0a482116ba730dc44ed63ad694cb4c760acb815155c4d5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext2.py",
+   "sha256": "dfac43d1701c4715773c6b1f514298c73362d31855faf63f4db0eed96905a66a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext3_suites.json",
+   "sha256": "5a5d9efb4d036b4bc8afa8c71985dd9126574bdb6e0023b5a3a8036de66a4462"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\results\\ext3\\ext3_analysis.json",
+   "sha256": "7c1d90b9f025df028f2b421c9d48a627bf2c5b0a72650e0ffb8ab31a6b8aff0e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\index.json",
+   "sha256": "21fb9b211ddd18689da380e83624d54b96bfe3ce183e06b5aaa0b4933eef860e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\gpt_b1.json",
+   "sha256": "ce8361aa871337e1cc7674ebb84e3f99e5f4265ff299bdd1785a95cff8a6a6dc"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\haiku_b1.json",
+   "sha256": "2f15afac29712066e62d95c7ed568ae18ce304d68f7f8acc741d7c9ee26ae513"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\haiku_b2.json",
+   "sha256": "4b7b95e18c55e758693e39d4e6a84566dfab4d2963b8651a568c779a9a5a941f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\haiku_m1.json",
+   "sha256": "0fd4f610518e2f66500bba5a8413ef9a81ac9e219d34eb267599e3c6ad2aaebb"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\opus_b1.json",
+   "sha256": "3a7825ac698ed0dcf939a55c01d523e444ca9d8496a1b05348eb80f46b0407a0"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\opus_m1.json",
+   "sha256": "27a0872116c713eb9db05d3e59e0bb05913d2fe95c385932066be181201d0605"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\sonnet_b2.json",
+   "sha256": "7668e1f56ce689636207e4b353047171253cd4ce88259e8881283555a5057ccd"
+  },
+  {
+   "path": "work\\run_extension4.ps1",
+   "sha256": "6dd9a8d21c0aa98c010e2b2a624250588d04966876bc74c337ef211c5c5cc5bd"
+  },
+  {
+   "path": "work\\launch_isaac_ps51_timeout.ps1",
+   "sha256": "12b6a2b9e731836cd644b6308a1923fcec38ca8fb952c12504df788b23b3405f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\run_stock_scene.py",
+   "sha256": "b0982ed0d856b6ae802e32863723762abf62ab50f7c013548bb1af2f8fee3c58"
+  },
+  {
+   "path": "<ISAAC_ENV>/Lib/site-packages/isaacsim/exts/isaacsim.robot_motion.examples/isaacsim/robot_motion/examples/manipulation/controllers/pick_place.py",
+   "sha256": "97c06d4babd30311b06eff60445d03c1338577fda7f5df63d1282269a3290aa5"
+  }
+ ]
+}
