@@ -23,11 +23,15 @@ AI-assisted experimentation, AI research assistants, evidence standards, replica
 
 ## TL;DR
 
-(filled in after the fresh-panel results)
+Shown records of past robot-repair experiments, AI models mostly copied the best past fix. On a fresh pre-registered panel this repaired more failures, but every proposed repair still broke 3–7 previously solved scenes, mostly hidden by net gains.
+
+(247 characters; limit 250.)
 
 ## Abstract
 
-(plain-text copy of the paper abstract, filled in after the fresh-panel results)
+AI research assistants increasingly propose fixes to failed experiments after reading records of earlier attempts. We measure what such a record does in a setting where every outcome is exactly attributable: repairing a simulated Franka pick-and-place controller through six bounded parameters. Four language models proposed repairs with and without a table of 50 earlier edits. History-informed answers fixed more target scenes and broke fewer solved ones, but five of eight copied one earlier edit, so we froze the seven resulting configurations and rescored them on a fresh, pre-registered 120-scene panel. Out of sample, history answers again repaired more target scenes (+7.3 per answer, 95% CI [4.6, 10.0]) and lost fewer old successes (3.3 against 5.1), but the loss difference missed its pre-registered criterion (−1.9 [−5.1, 1.4]). A zero-cost rule, adopting the earlier edit with the most target successes and then fewest losses, tied for best on both. Every configuration broke 3–7 previously solved scenes, although five of seven raised net old success; rerunning the unchanged controller in another scene order lost 1 old success. In a separate pre-registered test, old scenes ranked by past losses detected new regressions in 14 of 20 edits, against 36% for random retests. Prior records steer both proposals and retesting, and aggregate scores hide the regressions.
+
+(1380 characters; limit 5000.)
 
 ## PDF
 

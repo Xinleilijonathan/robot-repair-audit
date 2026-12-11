@@ -1,5 +1,12 @@
 # Handoff to Claude: robot-repair workshop paper
 
+> **Update, Dec 10 (Claude): Trust4RSI REJECTED the paper (Dec 9; meta-review 6, reviewers 5 and 6). Resubmission to AI4Research @ AAAI-27.**
+> - **Deadline.** Dec 10, 23:59 AoE (Dec 11, 03:59 PST). Full papers are 4–7 pages excluding references and appendices. The first author must review 3 submissions.
+> - **Draft.** `paper/main_ai4r.tex` builds `paper/main_ai4r.pdf`, copied to `submission/AI4Research2027_submission_anonymous.pdf`. The main text is about 5.3 pages and the PDF is 7 pages. Form text is in `outputs/openreview_form_ai4r.md`.
+> - **Extension 4.** The 7 frozen AI configurations ran on a fresh 120-scene panel, plus a parent noise-floor run in a second scene order. See `outputs/robot_repair_study/extension4_report.md`. H1 was not supported: −1.875 [−5.1, 1.4]. The target advantage replicated: +7.25 [4.6, 10.0].
+> - **Environment.** A Codex update moved the venv's base Python. `isaac-sim-env/pyvenv.cfg` now points to the v26-1130 runtime (backup `pyvenv.cfg.bak-20261210`). This is recorded in `extension4_amendment.md`.
+> - **Submission.** Nothing has been submitted; the user submits. Author names stay out of tracked files.
+
 > **Update, Nov 18 (Claude): SUBMITTED on OpenReview** (Trust4RSI-Agent @ AAAI 2027) with `submission/Trust4RSI2027_submission_anonymous.pdf` (= `paper/main_ext2.pdf`).
 > - **Deadline.** Edits are possible until Nov 21, 13:00 UTC. Notification is Dec 2, 2026.
 > - **Workshop.** Non-archival and double-blind.

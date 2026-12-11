@@ -1,0 +1,44 @@
+{
+  "repetition": 110,
+  "steps": 481,
+  "scene_id": "fo081",
+  "repeat_within_scene": 0,
+  "control_mode": "normal",
+  "controller_overrides": {
+    "position_tolerance": 0.033
+  },
+  "wall_seconds": 6.15599999999904,
+  "startup_seconds": 11.875,
+  "setup_seconds": 1.7029999999995198,
+  "reset_seconds": 0.14100000000144064,
+  "execution_seconds": 5.843999999999141,
+  "evaluation_seconds": 0.31199999999989814,
+  "process_peak_working_set_bytes": 5383843840,
+  "controller_status": {
+    "phase": "DONE",
+    "active_cube": 0,
+    "done": true,
+    "failed": false,
+    "failure_reason": null
+  },
+  "cube_goal": [
+    0.0,
+    0.5,
+    0.025800000876188278
+  ],
+  "cube_final": [
+    -0.0017158803530037403,
+    0.4859369993209839,
+    0.025749899446964264
+  ],
+  "final_error_m": 0.014167383090643176,
+  "lift_observed": true,
+  "object_state_success": true,
+  "released_and_retreated": true,
+  "stable": true,
+  "max_settle_linear_speed_m_s": 0.0,
+  "max_settle_angular_speed_rad_s": 0.0,
+  "max_settle_orientation_drift_rad": 0.0,
+  "final_grasp_cube_separation_m": 0.30023396015167236,
+  "success_definition": "v2: lift above 0.0758m; final 30 frames within 0.03m of goal, grasp separation above 0.08m, linear speed below 0.02m/s, angular speed below 0.1rad/s, orientation drift below 0.05rad; finish before horizon"
+}

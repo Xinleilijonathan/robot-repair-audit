@@ -16,5 +16,86 @@
         "exit_code":  103,
         "completed_rollouts":  0,
         "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_parent",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T02:13:56.0750932Z",
+        "ended_utc":  "2026-12-11T02:26:31.8841146Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_opus_b1",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T02:26:31.9290506Z",
+        "ended_utc":  "2026-12-11T02:38:21.0243265Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_opus_m1",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T02:38:21.0368530Z",
+        "ended_utc":  "2026-12-11T02:52:12.4544204Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_sonnet_b2",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T02:52:12.4594207Z",
+        "ended_utc":  "2026-12-11T03:05:28.9816762Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_haiku_b1",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T03:05:28.9846768Z",
+        "ended_utc":  "2026-12-11T03:17:59.4770577Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_haiku_b2",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T03:17:59.4845696Z",
+        "ended_utc":  "2026-12-11T03:32:02.8614726Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_haiku_m1",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T03:32:02.8664806Z",
+        "ended_utc":  "2026-12-11T03:46:11.9770440Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_gpt_b1",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T03:46:11.9820437Z",
+        "ended_utc":  "2026-12-11T04:00:02.4434163Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_parent_order2",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T04:00:02.4494161Z",
+        "ended_utc":  "2026-12-11T04:12:45.4173287Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
     }
 ]

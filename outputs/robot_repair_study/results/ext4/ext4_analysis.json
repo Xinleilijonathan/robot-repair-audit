@@ -1,0 +1,410 @@
+{
+  "evidence": "Extension 4: the 7 frozen Extension 3 agent configurations on a fresh 120-scene panel (seed 20261210)",
+  "n_target": 30,
+  "n_old": 90,
+  "parent_target_successes": 7,
+  "parent_old_successes": 76,
+  "selection_rule": {
+    "past_edit": "r44",
+    "config": "opus_m1"
+  },
+  "H1": {
+    "history_minus_blind_mean_old_lost": -1.875,
+    "ci95": [
+      -5.125,
+      1.375
+    ],
+    "supported": false
+  },
+  "groups_fresh": {
+    "blind": {
+      "n_answers": 8,
+      "n_distinct_configs": 5,
+      "mean_target_net": 14.5,
+      "mean_old_lost": 5.125,
+      "mean_old_gained": 6.875,
+      "mean_old_net": 1.75
+    },
+    "history": {
+      "n_answers": 8,
+      "n_distinct_configs": 3,
+      "mean_target_net": 21.75,
+      "mean_old_lost": 3.25,
+      "mean_old_gained": 9.125,
+      "mean_old_net": 5.875
+    },
+    "selection_rule_r44": {
+      "config": "opus_m1",
+      "target_net": 23,
+      "old_lost": 3,
+      "old_gained": 10,
+      "old_net": 7
+    }
+  },
+  "groups_original_panel": {
+    "blind": {
+      "n_answers": 8,
+      "n_distinct_configs": 5,
+      "mean_target_net": 10.75,
+      "mean_old_lost": 4.625,
+      "mean_old_gained": 7.625,
+      "mean_old_net": 3.0
+    },
+    "history": {
+      "n_answers": 8,
+      "n_distinct_configs": 3,
+      "mean_target_net": 18.375,
+      "mean_old_lost": 2.875,
+      "mean_old_gained": 7.625,
+      "mean_old_net": 4.75
+    },
+    "selection_rule_r44": {
+      "config": "opus_m1",
+      "target_net": 20,
+      "old_lost": 2,
+      "old_gained": 8,
+      "old_net": 6
+    }
+  },
+  "S2": {
+    "history_minus_blind_target_net": {
+      "value": 7.25,
+      "ci95": [
+        4.622,
+        10.0
+      ]
+    },
+    "rule_minus_history_target_net": {
+      "value": 1.25,
+      "ci95": [
+        0.25,
+        2.25
+      ]
+    },
+    "rule_minus_blind_target_net": {
+      "value": 8.5,
+      "ci95": [
+        5.25,
+        11.75
+      ]
+    },
+    "rule_minus_history_old_lost": {
+      "value": -0.25,
+      "ci95": [
+        -1.375,
+        0.75
+      ]
+    },
+    "rule_minus_blind_old_lost": {
+      "value": -2.125,
+      "ci95": [
+        -5.625,
+        1.625
+      ]
+    }
+  },
+  "S3": {
+    "target_improvers": 7,
+    "improvers_with_old_loss": 7,
+    "spearman_old_lost_original_vs_fresh": 0.122
+  },
+  "S4_noise_floor": {
+    "old_labels": 90,
+    "parent_old_successes_order1": 76,
+    "order2_lost_vs_order1": 1,
+    "order2_gained_vs_order1": 2,
+    "target_flips": 0,
+    "old_flip_scenes": [
+      "fo075",
+      "fo076",
+      "fo044"
+    ],
+    "old_error_shift_mm": {
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "n": 90
+    },
+    "max_abs_old_error_shift_mm": 13.33
+  },
+  "configs": {
+    "opus_b1": {
+      "id": "opus_b1",
+      "overrides": {
+        "lift_height": 0.15
+      },
+      "same_as_past_edit": null,
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 15,
+        "target_net": 8,
+        "old_parent_successes": 76,
+        "old_lost": 7,
+        "old_gained": 6,
+        "old_net": -1,
+        "conditional_loss_wilson95": [
+          0.0921,
+          0.0453,
+          0.1781
+        ],
+        "lost_scenes": [
+          "fo023",
+          "fo087",
+          "fo089",
+          "fo065",
+          "fo045",
+          "fo024",
+          "fo053"
+        ],
+        "old_error_shift_mm": {
+          "median": 0.86,
+          "q1": -1.36,
+          "q3": 3.82,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 5,
+        "old_lost": 4,
+        "old_gained": 8,
+        "old_net": 4
+      }
+    },
+    "opus_m1": {
+      "id": "opus_m1",
+      "overrides": {
+        "position_tolerance": 0.03,
+        "grasp_position_tolerance": 0.019
+      },
+      "same_as_past_edit": "r44",
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 30,
+        "target_net": 23,
+        "old_parent_successes": 76,
+        "old_lost": 3,
+        "old_gained": 10,
+        "old_net": 7,
+        "conditional_loss_wilson95": [
+          0.0395,
+          0.0135,
+          0.1097
+        ],
+        "lost_scenes": [
+          "fo079",
+          "fo074",
+          "fo011"
+        ],
+        "old_error_shift_mm": {
+          "median": -0.98,
+          "q1": -7.4,
+          "q3": 1.11,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 20,
+        "old_lost": 2,
+        "old_gained": 8,
+        "old_net": 6
+      }
+    },
+    "sonnet_b2": {
+      "id": "sonnet_b2",
+      "overrides": {
+        "lift_height": 0.2,
+        "position_tolerance": 0.022
+      },
+      "same_as_past_edit": null,
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 29,
+        "target_net": 22,
+        "old_parent_successes": 76,
+        "old_lost": 4,
+        "old_gained": 9,
+        "old_net": 5,
+        "conditional_loss_wilson95": [
+          0.0526,
+          0.0207,
+          0.1277
+        ],
+        "lost_scenes": [
+          "fo072",
+          "fo045",
+          "fo001",
+          "fo036"
+        ],
+        "old_error_shift_mm": {
+          "median": -0.9,
+          "q1": -4.85,
+          "q3": 1.78,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 18,
+        "old_lost": 6,
+        "old_gained": 9,
+        "old_net": 3
+      }
+    },
+    "haiku_b1": {
+      "id": "haiku_b1",
+      "overrides": {
+        "lift_height": 0.2
+      },
+      "same_as_past_edit": "candidate_a",
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 15,
+        "target_net": 8,
+        "old_parent_successes": 76,
+        "old_lost": 5,
+        "old_gained": 5,
+        "old_net": 0,
+        "conditional_loss_wilson95": [
+          0.0658,
+          0.0284,
+          0.1449
+        ],
+        "lost_scenes": [
+          "fo043",
+          "fo087",
+          "fo045",
+          "fo024",
+          "fo074"
+        ],
+        "old_error_shift_mm": {
+          "median": 0.0,
+          "q1": -2.28,
+          "q3": 4.43,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 5,
+        "old_lost": 6,
+        "old_gained": 8,
+        "old_net": 2
+      }
+    },
+    "haiku_b2": {
+      "id": "haiku_b2",
+      "overrides": {
+        "position_tolerance": 0.022
+      },
+      "same_as_past_edit": null,
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 25,
+        "target_net": 18,
+        "old_parent_successes": 76,
+        "old_lost": 3,
+        "old_gained": 7,
+        "old_net": 4,
+        "conditional_loss_wilson95": [
+          0.0395,
+          0.0135,
+          0.1097
+        ],
+        "lost_scenes": [
+          "fo048",
+          "fo084",
+          "fo074"
+        ],
+        "old_error_shift_mm": {
+          "median": -0.92,
+          "q1": -5.53,
+          "q3": 1.14,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 14,
+        "old_lost": 5,
+        "old_gained": 6,
+        "old_net": 1
+      }
+    },
+    "haiku_m1": {
+      "id": "haiku_m1",
+      "overrides": {
+        "position_tolerance": 0.033
+      },
+      "same_as_past_edit": "r04",
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 30,
+        "target_net": 23,
+        "old_parent_successes": 76,
+        "old_lost": 5,
+        "old_gained": 9,
+        "old_net": 4,
+        "conditional_loss_wilson95": [
+          0.0658,
+          0.0284,
+          0.1449
+        ],
+        "lost_scenes": [
+          "fo079",
+          "fo068",
+          "fo038",
+          "fo074",
+          "fo011"
+        ],
+        "old_error_shift_mm": {
+          "median": -1.33,
+          "q1": -7.14,
+          "q3": 1.41,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 19,
+        "old_lost": 3,
+        "old_gained": 9,
+        "old_net": 6
+      }
+    },
+    "gpt_b1": {
+      "id": "gpt_b1",
+      "overrides": {
+        "position_tolerance": 0.025
+      },
+      "same_as_past_edit": "candidate_b",
+      "fresh": {
+        "target_parent": 7,
+        "target_candidate": 29,
+        "target_net": 22,
+        "old_parent_successes": 76,
+        "old_lost": 4,
+        "old_gained": 8,
+        "old_net": 4,
+        "conditional_loss_wilson95": [
+          0.0526,
+          0.0207,
+          0.1277
+        ],
+        "lost_scenes": [
+          "fo068",
+          "fo074",
+          "fo001",
+          "fo011"
+        ],
+        "old_error_shift_mm": {
+          "median": -0.7,
+          "q1": -6.01,
+          "q3": 1.42,
+          "n": 90
+        }
+      },
+      "original_panel": {
+        "target_net": 17,
+        "old_lost": 4,
+        "old_gained": 7,
+        "old_net": 3
+      }
+    }
+  }
+}
