@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llccccc}
+\toprule
+Configuration & Same as & Answers (blind / hist.) & Target net & Old lost & Old gained & Old net \\
+\midrule
+tol.\ 0.030, grasp 0.019 & r44 (round 1) & 0 / 16 & $+23$ & 3 & 10 & $+7$ \\
+tol.\ 0.025 & B (round 1) & 8 / 0 & $+22$ & 4 & 8 & $+4$ \\
+tol.\ 0.022 & new (round 1) & 1 / 6 & $+18$ & 3 & 7 & $+4$ \\
+lift 0.20 & A (round 1) & 6 / 0 & $+8$ & 5 & 5 & $0$ \\
+lift 0.15 & new (round 1) & 4 / 0 & $+8$ & 7 & 6 & $-1$ \\
+lift 0.20, tol.\ 0.022 & new (round 1) & 2 / 0 & $+22$ & 4 & 9 & $+5$ \\
+tol.\ 0.033 & r04 (round 1) & 0 / 1 & $+23$ & 5 & 9 & $+4$ \\
+lift 0.15, tol.\ 0.022 & new & 1 / 0 & $+22$ & 6 & 9 & $+3$ \\
+tol.\ 0.024 & new & 0 / 1 & $+20$ & 4 & 7 & $+3$ \\
+lift 0.20, tol.\ 0.025 & new & 1 / 0 & $+23$ & 6 & 10 & $+4$ \\
+lift 0.22, tol.\ 0.025 & new & 1 / 0 & $+23$ & 5 & 10 & $+5$ \\
+\bottomrule
+\end{tabular}
+\caption{Second round: the configurations that the round-2 answers map to, on the fresh panel (the parent solves 7 of 30 target and 76 of 90 old scenes). Answers: round-2 answers proposing the configuration. Same as: an earlier audited edit, a round-1 configuration whose fresh-panel run is reused, or new. Old lost and gained: among the parent\textquoteright s 76 old successes and 14 old failures.}
+\label{tab:round2}
+\end{table*}

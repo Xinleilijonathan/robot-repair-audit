@@ -1,0 +1,7 @@
+EXT5_QUEUE candidates=4
+BATCH audit_opus_b5 attempt=1 exit=0 rollouts=120/120
+BATCH audit_sonnet_b5 attempt=1 exit=0 rollouts=120/120
+BATCH audit_opus_m6 attempt=1 exit=0 rollouts=120/120
+BATCH audit_sonnet_b8 attempt=1 exit=0 rollouts=120/120
+EXT5_QUEUE_DONE
+QUEUE_EXIT 0

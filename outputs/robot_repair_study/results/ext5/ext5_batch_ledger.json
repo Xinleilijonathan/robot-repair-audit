@@ -1,0 +1,38 @@
+﻿[
+    {
+        "batch":  "audit_opus_b5",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T04:58:53.2351689Z",
+        "ended_utc":  "2026-12-11T05:11:43.7510488Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_sonnet_b5",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T05:11:43.8141812Z",
+        "ended_utc":  "2026-12-11T05:25:09.2297502Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_opus_m6",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T05:25:09.2337446Z",
+        "ended_utc":  "2026-12-11T05:39:26.0107253Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_sonnet_b8",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T05:39:26.0167251Z",
+        "ended_utc":  "2026-12-11T06:02:04.9905708Z",
+        "exit_code":  0,
+        "completed_rollouts":  120,
+        "expected_rollouts":  120
+    }
+]

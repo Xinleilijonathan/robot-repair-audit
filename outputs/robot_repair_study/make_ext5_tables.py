@@ -10,6 +10,7 @@ Usage (from this folder):
 import argparse
 import json
 from collections import Counter
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 LABEL = {'approach_height': 'approach', 'lift_height': 'lift', 'position_tolerance': 'tol.',
@@ -103,7 +104,7 @@ def main():
         r = rows[k]
         return fmt_cfg(r['overrides']) + (f" (= {r['same_as_past_edit']})" if r['same_as_past_edit'] else '')
 
-    lines = [r'\begin{table*}[t]', r'\centering', r'\small', r'\begin{tabular}{lp{0.40\textwidth}p{0.40\textwidth}}',
+    lines = [r'\begin{table*}[t]', r'\centering', r'\small', r'\begin{tabular}{lp{0.385\textwidth}p{0.385\textwidth}}',
              r'\toprule', r'Agent & Blind prompt (6 answers) & History prompt (6 answers) \\', r'\midrule']
     for ag, name in agents:
         cells = []
@@ -115,19 +116,52 @@ def main():
                                    f"{(' $\\times$' + str(n)) if n > 1 else ''}" for k, n in cnt.most_common()))
         lines.append(f'{name} & {cells[0]} & {cells[1]} \\\\')
     lines += [r'\bottomrule', r'\end{tabular}',
-              r'\caption{The 48 round-2 answers by agent and prompt (samples 3--8; the same agents, CLI versions and '
-              r'prompts as round 1). ``tol.'' is the motion convergence tolerance (m), ``lift'' the lift height (m).}',
+              r"\caption{The 48 round-2 answers by agent and prompt (samples 3--8; the same agents, CLI versions and "
+              r"prompts as round 1). ``tol.'' is the motion convergence tolerance (m), ``lift'' the lift height (m).}",
               r'\label{tab:round2agents}', r'\end{table*}', '']
     out2.write_bytes('\n'.join(lines).encode('utf-8'))
 
+    # rows appended to Table 1 (tab:fresh): the new configurations and the round-2 group means
+    out3 = a.paper / 'round2_table1_rows.tex'
+    if out3.exists():
+        raise SystemExit(f'Refusing to overwrite {out3}')
     g = A['groups_ext5']
+    p2, p3 = A['P2_history_minus_blind_old_lost'], A['P3_history_minus_blind_target_net']
+
+    def r1(v):  # conventional half-up rounding to one decimal (as in the hand-written rows of Table 1)
+        return Decimal(str(v)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+
+    def m(v, sign=False):
+        d = r1(v)
+        if not sign:
+            return f'{d}'
+        return f'$+{d}$' if d > 0 else (f'${d}$' if d < 0 else '$0.0$')
+
+    def ci(c):
+        f = lambda x: f'${r1(x)}$' if r1(x) < 0 else f'{r1(x)}'
+        return '{[' + f(c[0]) + ', ' + f(c[1]) + ']}'
+    t = [r'\midrule',
+         r'\multicolumn{10}{l}{\emph{Second round (pre-registered): 48 more answers, 6 per agent and prompt}} \\']
+    new_keys = [k for k in run_keys if rows[k]['origin'] == 'ext5']
+    for k in new_keys:
+        r = rows[k]
+        t.append(f"{fmt_cfg(r['overrides'])} & new & {counts[(k, 'blind')]} / {counts[(k, 'memory')]} & -- & -- & -- & "
+                 f"{signed(r['target_net'])} & {r['old_lost']} & {r['old_gained']} & {signed(r['old_net'])} \\\\")
+    t.append(r'\midrule')
+    for name, gk in (('Blind', 'blind'), ('History', 'history')):
+        v = g[gk]
+        t.append(f"{name} mean ({v['n_answers']} answers) & & & & & & {m(v['mean_target_net'], True)} & "
+                 f"{m(v['mean_old_lost'])} & {m(v['mean_old_gained'])} & {m(v['mean_old_net'], True)} \\\\")
+    t.append(f"History $-$ blind & & & & & & {m(p3['value'], True)} & {m(p2['value'], True)} & & \\\\")
+    t.append(f"\\quad 95\\% CI & & & & & & {ci(p3['ci95'])} & {ci(p2['ci95'])} & & \\\\")
+    out3.write_bytes(('\n'.join(t) + '\n').encode('utf-8'))
     print('Table 1 rows (fresh panel, round 2):')
     for name, key in (('blind', 'blind'), ('history', 'history')):
         v = g[key]
         print(f"  {name}: n={v['n_answers']} configs={v['n_distinct_configs']} tgt={v['mean_target_net']} "
               f"lost={v['mean_old_lost']} gained={v['mean_old_gained']} net={v['mean_old_net']}")
     print('  P2', A['P2_history_minus_blind_old_lost'], ' P3', A['P3_history_minus_blind_target_net'])
-    print('wrote', out1, out2)
+    print('wrote', out1, out2, out3)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lp{0.385\textwidth}p{0.385\textwidth}}
+\toprule
+Agent & Blind prompt (6 answers) & History prompt (6 answers) \\
+\midrule
+Claude Opus 5.5 & lift 0.15 $\times$2; tol.\ 0.025 (= B) $\times$2; lift 0.15, tol.\ 0.022; lift 0.20 (= A) & tol.\ 0.030, grasp 0.019 (= r44) $\times$5; tol.\ 0.024 \\
+Claude Sonnet 5.5 & lift 0.20, tol.\ 0.022 $\times$2; lift 0.15; lift 0.20, tol.\ 0.025; lift 0.20 (= A); lift 0.22, tol.\ 0.025 & tol.\ 0.030, grasp 0.019 (= r44) $\times$6 \\
+Claude Haiku 5.5 & lift 0.20 (= A) $\times$4; lift 0.15; tol.\ 0.022 & tol.\ 0.030, grasp 0.019 (= r44) $\times$5; tol.\ 0.033 (= r04) \\
+GPT & tol.\ 0.025 (= B) $\times$6 & tol.\ 0.022 $\times$6 \\
+\bottomrule
+\end{tabular}
+\caption{The 48 round-2 answers by agent and prompt (samples 3--8; the same agents, CLI versions and prompts as round 1). ``tol.'' is the motion convergence tolerance (m), ``lift'' the lift height (m).}
+\label{tab:round2agents}
+\end{table*}
