@@ -1,0 +1,20 @@
+﻿[
+    {
+        "batch":  "audit_parent",
+        "attempt":  1,
+        "started_utc":  "2026-12-11T02:10:21.2474415Z",
+        "ended_utc":  "2026-12-11T02:10:21.3708501Z",
+        "exit_code":  103,
+        "completed_rollouts":  0,
+        "expected_rollouts":  120
+    },
+    {
+        "batch":  "audit_parent",
+        "attempt":  2,
+        "started_utc":  "2026-12-11T02:10:21.4243595Z",
+        "ended_utc":  "2026-12-11T02:10:21.4739225Z",
+        "exit_code":  103,
+        "completed_rollouts":  0,
+        "expected_rollouts":  120
+    }
+]

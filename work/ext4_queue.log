@@ -1,0 +1,12 @@
+EXT4_QUEUE candidates=7
+BATCH audit_parent attempt=1 exit=103 rollouts=0/120
+BATCH audit_parent attempt=2 exit=103 rollouts=0/120
+BATCH_FAILED_TWICE audit_parent
+Parent audit failed twice; stopping.
+At C:\Users\Jonat\Documents\Codex\2026-11-15\t\work\run_extension4.ps1:75 char:75
++ ... est $aExpected 150)) { throw 'Parent audit failed twice; stopping.' }
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Parent audit failed twice; stopping.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Parent audit failed twice; stopping.
+ 
+QUEUE_EXIT 1
