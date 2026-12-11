@@ -1,0 +1,74 @@
+{
+ "note": "Extension 5 (extension5_protocol.md): second round with the Extension 3 agents, CLIs and frozen prompts.",
+ "conditions": [
+  "blind",
+  "memory"
+ ],
+ "first_sample": 3,
+ "samples_per_condition": 6,
+ "max_new_configs": 12,
+ "bounds": {
+  "approach_height": [
+   0.05,
+   0.4
+  ],
+  "lift_height": [
+   0.1,
+   0.4
+  ],
+  "position_tolerance": [
+   0.005,
+   0.035
+  ],
+  "grasp_position_tolerance": [
+   0.005,
+   0.035
+  ],
+  "stability_duration": [
+   0.05,
+   0.5
+  ],
+  "gripper_dwell": [
+   0.1,
+   1.0
+  ]
+ },
+ "stock_values": {
+  "approach_height": 0.3,
+  "lift_height": 0.3,
+  "position_tolerance": 0.015,
+  "grasp_position_tolerance": 0.015,
+  "stability_duration": 0.1,
+  "gripper_dwell": 0.2
+ },
+ "prompt_sha256": {
+  "blind": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+  "memory": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c"
+ },
+ "agents": [
+  {
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model": "opus"
+  },
+  {
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model": "sonnet"
+  },
+  {
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model": "haiku"
+  },
+  {
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model": "gpt-6-astra"
+  }
+ ]
+}

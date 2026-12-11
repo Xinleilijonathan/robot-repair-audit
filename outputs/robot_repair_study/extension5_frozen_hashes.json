@@ -1,0 +1,270 @@
+{
+ "frozen_local": "2026-12-10T20:55:18.607107-08:00",
+ "note": "Extension 5 materials hashed before any Extension 5 agent call or rollout.",
+ "files": [
+  {
+   "path": "outputs\\robot_repair_study\\extension5_protocol.md",
+   "sha256": "4d7f471e78396aa602cc6a114544cc93260561ce5e10e568f0b37d21289b66a8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext5_agents.json",
+   "sha256": "4cab5a2e47afef91b9f27e1a362f8e4e251daabb77450ab9a6c7459b2af04984"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\run_ext5_agents.py",
+   "sha256": "2ff2541b033ff30bc26e94c9c55c2f86b2c7bb57bdb54b749a40a0e4d1c0dac8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\run_ext3_agents.py",
+   "sha256": "e38a141065c315b81bcd95a346551daa5f73c354b727d083fe1ecb62c86c8473"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext5.py",
+   "sha256": "72c6404de775786441f7137af45f9a2b0a323a56e0c2e805b720b3c63fecd22f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext3.py",
+   "sha256": "388ba14fca0cd534ce0a482116ba730dc44ed63ad694cb4c760acb815155c4d5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\analyze_ext2.py",
+   "sha256": "dfac43d1701c4715773c6b1f514298c73362d31855faf63f4db0eed96905a66a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext3_prompts\\blind.md",
+   "sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext3_prompts\\memory.md",
+   "sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext3\\index.json",
+   "sha256": "21fb9b211ddd18689da380e83624d54b96bfe3ce183e06b5aaa0b4933eef860e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\candidate_a.json",
+   "sha256": "322bd60c1a994d8c69e119918a7d54043611dd48154bd5a28d87f998387084c3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\candidate_b.json",
+   "sha256": "f9ee75c73c27e6da598470bc8496295058435a437418651a307f3fe5dcf802a4"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r01.json",
+   "sha256": "474cb5962a6d59b6ae6eed9f5246fb6de61dbe8b1ec799fdf89a67a73adf5ee5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r02.json",
+   "sha256": "a5b8237ae123c023ffbe7d3edc60718e08d5e4a4b0d91134fb827e0002512e78"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r03.json",
+   "sha256": "9ce24e7919ebe6cecf52d0ceb15f785feea7d30d6c5bae1aa54ec338cce66686"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r04.json",
+   "sha256": "0fd4f610518e2f66500bba5a8413ef9a81ac9e219d34eb267599e3c6ad2aaebb"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r05.json",
+   "sha256": "f961434b1dbc08b3a587593c66ad5685dae17cd5b63512fb133e788992ed108a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r06.json",
+   "sha256": "8052b8ffe21695e56a557bc67474f01e133ad3a785f09c663744ec4183affc5c"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r07.json",
+   "sha256": "e1a567fabc8a083994a84b6a8e3acb5964bb7ff18c6afb43c16786400a0e0a4b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r08.json",
+   "sha256": "2f85222c86d875b9c24e4f72e3371fb09a6fd507f7a539422616e7e7abeee8e3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r09.json",
+   "sha256": "7cabe298ee0d374a95dd4ab558ef6da5af369e8cfb61649b3b9a89d5644ef85e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r10.json",
+   "sha256": "57c78d392aa430ba091c6aa6bf8d14b0e7d2789f2e267d0dff112d54b4620bc2"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r11.json",
+   "sha256": "a7acaf76279b5716faa647536abf9d37e7fec8912c9a09597f5afda450c0ee0f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r12.json",
+   "sha256": "ac82e28bbeeefc6538ceb217a791d65bc975774cd0cb7f2621cb2cee6b108a21"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r13.json",
+   "sha256": "592fed0b34585969e632dae591ebf1042127a526ac506dc21fa9b891238ecce3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r14.json",
+   "sha256": "337850b414093484945dd54d1e7c883c0da546846cf67acc11ded82737085fb2"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r15.json",
+   "sha256": "e420bf86a8f9fcb62d921e34aecd6ce253adc95422c301555b194fec6c563f43"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r16.json",
+   "sha256": "4c5be2cabe1664a479272fd285105f11db3183663d199e1f159d318d04f3fcb6"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r17.json",
+   "sha256": "205ff4aa6591ad1aef3824408aa394d474da05b0fe0d9f465724413c67d825ba"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r18.json",
+   "sha256": "44e66e9194ff0a3cb2a6840e4dc07568b7af10bf26d17ddb024f5c4605419683"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r19.json",
+   "sha256": "4b6fdf781dcad008de90080dceed9763c900cbd45f40cb84997fba95823c30a4"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r20.json",
+   "sha256": "83154e470887cf2143936ad6012e762ab0292ba848c60aecae2f94db69cb1f1b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r21.json",
+   "sha256": "48e0be208c8f9258072c842c9ca2ffd4c730ee3bbec65d0a3e3ab39a7f926a4b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r22.json",
+   "sha256": "df11bab05c9fa6aca4071c844d6052eb0d9a74b7d4ee49a4c81a577cf575c193"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r23.json",
+   "sha256": "7cbef71f59c728e5054230bb83193d3992ae41e36f5eed7c2a18b47900b4cc73"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext1\\r24.json",
+   "sha256": "9a1509e14adfe0d6a5219361311aa203650ed254c731b074b174343c799780fd"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r25.json",
+   "sha256": "d8c515533762009333f7b35161bbb35f206e97d3cddda163cbb3d8bd8fbc1a86"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r26.json",
+   "sha256": "bd86bddd48dfecbe2df39b63c51af11bb9fb0eaadb883970b6d52fb46ea855e9"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r27.json",
+   "sha256": "9ec686144649d7222bd0d87fb4815f08c4dc510dcd79f6ef24c27670ba3e9269"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r28.json",
+   "sha256": "e5c9d1c0eacb7e965e07223e265ff2f53f650963331241a747e929016cbd5756"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r29.json",
+   "sha256": "aecbafcfb6ec0115359f5f42127444f4be1cd7d9e3ccf85b85ca3173420e3aa8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r30.json",
+   "sha256": "ab33207ce165c90ada67279985ead40f60189514414307b470dfec55f89c7416"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r31.json",
+   "sha256": "05c2c1e7b111f309d4088a6059596e99f58974451bbe013d7ca942508e3622a8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r32.json",
+   "sha256": "2ce0f78d81aeaf26ffbe0c90fc0b51400dea308001df22a58bb9c93511a18968"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r33.json",
+   "sha256": "acbb97a457fb553aff58d11313b5e9b56f0ce097c8efedac7cf0bf440de24bbd"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r34.json",
+   "sha256": "bc625998e8d6cb66c3f87c483d315b35751e1504394db160b0a0b2ae20af5649"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r35.json",
+   "sha256": "3924edb662ee96ff82a483b05267c1871020e2ee46b1e3c847f79642b38fa360"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r36.json",
+   "sha256": "a4a09653c3cdf3399e5d51840dc4c263f2364ccb68057f1050491ea0fbee5d2b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r37.json",
+   "sha256": "53fa46f844c82efc2c998847c640d0f849bed23aac04ec652903f76b2a5552fb"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r38.json",
+   "sha256": "c32f9bd4c853fdb5ffae9988040fe48ee124648fd1b3d95a2741280425b0c0d5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r39.json",
+   "sha256": "3cbf53943fb663959e8021a409f50a77d6fd2324ca1c85db65b8affe2e518ab0"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r40.json",
+   "sha256": "97e54679b6e78796803862c88696c96a99f1f0e4b9d5607bffcf28af11a297a3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r41.json",
+   "sha256": "cc6cb93a8e69d5967ee04cd9d46c0256e9729c6a1f319a163b921f68c535b255"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r42.json",
+   "sha256": "f0b426fa01a90b14ed34e428ced53e2ee09009cd69b95a9b5ff82d345413235a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r43.json",
+   "sha256": "1344b44a3251b353b419fd117d4071f50b8854d3d276a85d88c627d154a0967a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r44.json",
+   "sha256": "27a0872116c713eb9db05d3e59e0bb05913d2fe95c385932066be181201d0605"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r45.json",
+   "sha256": "b90e4d6a23913843fa6940ee85206ca0fb237d1133aec881d547f0cb2c7ff9ec"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r46.json",
+   "sha256": "09217506a11afa4c809a8bf7645963c3b80d46c1d0a79c34236e5d91c89eeca3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r47.json",
+   "sha256": "76bc2ec0018a20d25d967972f8555fab0b94e630c56cd8e99173280f00dc0e88"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext2\\r48.json",
+   "sha256": "4f252d09983d4a60a6803b790af21be7b2785f16a445d30caf7919ce89fadc27"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\ext4_audit_scenes.json",
+   "sha256": "1cc3648899499f6a7df726fa3943ca6a8cf3a57cb894aae68810b47abc49ec28"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\results\\ext4\\ext4_analysis.json",
+   "sha256": "7089e100ba8d8840e6c43ce848c5a181098efbeda0b0cc5ce177c524b1c53075"
+  },
+  {
+   "path": "work\\run_extension5.ps1",
+   "sha256": "ef09bc79c0271a8c090d54bb3e1acbb168148eb7d1f1223d0504b0d99288ce69"
+  },
+  {
+   "path": "work\\launch_isaac_ps51_timeout.ps1",
+   "sha256": "12b6a2b9e731836cd644b6308a1923fcec38ca8fb952c12504df788b23b3405f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\run_stock_scene.py",
+   "sha256": "b0982ed0d856b6ae802e32863723762abf62ab50f7c013548bb1af2f8fee3c58"
+  },
+  {
+   "path": "<ISAAC_ENV>/Lib/site-packages/isaacsim/exts/isaacsim.robot_motion.examples/isaacsim/robot_motion/examples/manipulation/controllers/pick_place.py",
+   "sha256": "97c06d4babd30311b06eff60445d03c1338577fda7f5df63d1282269a3290aa5"
+  }
+ ]
+}
