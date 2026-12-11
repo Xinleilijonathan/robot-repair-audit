@@ -5,6 +5,7 @@
 > - **Draft.** `paper/main_ai4r.tex` builds `paper/main_ai4r.pdf`, copied to `submission/AI4Research2027_submission_anonymous.pdf`. The main text is about 5.3 pages and the PDF is 7 pages. Form text is in `outputs/openreview_form_ai4r.md`.
 > - **Extension 4.** The 7 frozen AI configurations ran on a fresh 120-scene panel, plus a parent noise-floor run in a second scene order. See `outputs/robot_repair_study/extension4_report.md`. H1 was not supported: −1.875 [−5.1, 1.4]. The target advantage replicated: +7.25 [4.6, 10.0].
 > - **Environment.** A Codex update moved the venv's base Python. `isaac-sim-env/pyvenv.cfg` now points to the v26-1130 runtime (backup `pyvenv.cfg.bak-20261210`). This is recorded in `extension4_amendment.md`.
+> - **Learning curve (post hoc, user: "Yes, add it").** `explore_ai4r_learning_curve.py` writes `results/exploratory/ai4r_learning_curve.json`. Random subsets of 5 and 10 earlier edits detect 13.9 and 15.4 of 20; uniform is 7.2. It is reported in Appendix C, with one sentence in the main text.
 > - **Submission.** Nothing has been submitted; the user submits. Author names stay out of tracked files.
 
 > **Update, Nov 18 (Claude): SUBMITTED on OpenReview** (Trust4RSI-Agent @ AAAI 2027) with `submission/Trust4RSI2027_submission_anonymous.pdf` (= `paper/main_ext2.pdf`).
