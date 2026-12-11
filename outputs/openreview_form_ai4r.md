@@ -19,7 +19,7 @@ Repair Without Regression? How Prior Experiments Shape AI-Proposed Robot Repairs
 
 ## Keywords
 
-AI-assisted experimentation, AI research assistants, evidence standards, replication, pre-registration, regression testing, test prioritization, robot controller repair, Isaac Sim
+AI-assisted experimentation, AI research assistants, case study, evidence standards, reproducibility, replication, pre-registration, regression testing, test prioritization, robot controller repair, Isaac Sim
 
 ## TL;DR
 
