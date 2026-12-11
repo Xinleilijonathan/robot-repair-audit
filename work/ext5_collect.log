@@ -1,0 +1,50 @@
+haiku_b3 OK {'lift_height': 0.2}
+gpt_b3 OK {'position_tolerance': 0.025}
+sonnet_b3 OK {'lift_height': 0.15}
+opus_b3 OK {'lift_height': 0.15}
+haiku_m3 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+sonnet_m3 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+gpt_m3 OK {'position_tolerance': 0.022}
+haiku_b4 OK {'lift_height': 0.2}
+opus_m3 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+sonnet_b4 OK {'lift_height': 0.2, 'position_tolerance': 0.022}
+haiku_m4 OK {'position_tolerance': 0.033}
+gpt_b4 OK {'position_tolerance': 0.025}
+sonnet_m4 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+opus_b4 OK {'lift_height': 0.15}
+haiku_b5 OK {'lift_height': 0.15}
+sonnet_b5 OK {'lift_height': 0.2, 'position_tolerance': 0.025}
+gpt_m4 OK {'position_tolerance': 0.022}
+haiku_m5 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+opus_m4 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+sonnet_m5 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+gpt_b5 OK {'position_tolerance': 0.025}
+haiku_b6 OK {'position_tolerance': 0.022}
+sonnet_b6 OK {'lift_height': 0.2}
+haiku_m6 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+sonnet_m6 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+gpt_m5 OK {'position_tolerance': 0.022}
+haiku_b7 OK {'lift_height': 0.2}
+sonnet_b7 OK {'lift_height': 0.2, 'position_tolerance': 0.022}
+opus_b5 OK {'lift_height': 0.15, 'position_tolerance': 0.022}
+sonnet_m7 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+gpt_b6 OK {'position_tolerance': 0.025}
+haiku_m7 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+opus_m5 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+sonnet_b8 OK {'lift_height': 0.22, 'position_tolerance': 0.025}
+haiku_b8 OK {'lift_height': 0.2}
+gpt_m6 OK {'position_tolerance': 0.022}
+sonnet_m8 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+haiku_m8 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+opus_b6 OK {'position_tolerance': 0.025}
+gpt_b7 OK {'position_tolerance': 0.025}
+opus_m6 OK {'position_tolerance': 0.024}
+gpt_m7 OK {'position_tolerance': 0.022}
+opus_b7 OK {'position_tolerance': 0.025}
+gpt_b8 OK {'position_tolerance': 0.025}
+opus_m7 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+gpt_m8 OK {'position_tolerance': 0.022}
+opus_b8 OK {'lift_height': 0.2}
+opus_m8 OK {'position_tolerance': 0.03, 'grasp_position_tolerance': 0.019}
+4 new distinct edits to run; 0 over cap; 0 excluded; 44 duplicates; 0 no-ops
+COLLECT_EXIT 0

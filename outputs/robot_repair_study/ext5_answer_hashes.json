@@ -1,0 +1,410 @@
+{
+ "frozen_local": "2026-12-10T20:58:45.237531-08:00",
+ "note": "Extension 5 answers, configurations and transcripts hashed before any Extension 5 rollout.",
+ "files": [
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\index.json",
+   "sha256": "16fa96deecf17d63be8a0eb7a2fb3af9a874fd0463ed4be00a4059a25ec4edc5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\opus_b5.json",
+   "sha256": "05483bf5de6076779e4976d6f1913a9658f28a13b12d57906edada6e1cd9141d"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\opus_m6.json",
+   "sha256": "f70218d140379e8667d2a280eea207da18d5bd20f090a841a7df1fb855b92e8b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\sonnet_b5.json",
+   "sha256": "2c4add840b0a176be6d7e6c3fb29f82f280e7ab635ef2a531ac1d19c80784e2c"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\sonnet_b8.json",
+   "sha256": "2881338a650a5e5611728cb84d97884957c583bf201c8d7a0eedab1e9f38a0f3"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b3_a1.stdout.txt",
+   "sha256": "bbd2c35f0b7a63eb3fbff11bbe342d8eb2da188623676efb20663eafcd7d445a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b4_a1.stdout.txt",
+   "sha256": "99029b72ea2c6f31fda4ce6d5237cb4f31dd736aca084febcd04445f0cc421d9"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b5_a1.stdout.txt",
+   "sha256": "b5533de4b5e2fb6d5ef3d302f713d30f61ec86da47f329df569c4385f47a97d7"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b6_a1.stdout.txt",
+   "sha256": "54403838381294b3e2e27a8b47675c8b895f3484a949da2d3bc1e5faeb8df751"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b7_a1.stdout.txt",
+   "sha256": "4d2af76aacb4f07386cf50a5699f25afa89bf95cd275c2b25d585e0362a8e9b8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_b8_a1.stdout.txt",
+   "sha256": "1e910325ff1cd5789b9ca370e970a1e4ad557023206ab18cea747de54fa5526f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m3_a1.stdout.txt",
+   "sha256": "9b9d1b29774d661f43d51433dd3a23b83fe3cebdb7accea4491a996954ea4b68"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m4_a1.stdout.txt",
+   "sha256": "1f4ea4a637c3c6c87fe6481445381072771485f4fab5ef5c6d872fb8f466556f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m5_a1.stdout.txt",
+   "sha256": "3dd8f54998ef73535595d61b60ad2cb6885fe92232c6f1b0cfc629c72443eca8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m6_a1.stdout.txt",
+   "sha256": "4ae531a9b45701c7ac3bf032e69ed11abfb7d07b1ea7e1034aa77a17dce70ddc"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m7_a1.stdout.txt",
+   "sha256": "c747f5b10c5b84b2390f46cae5e5f57ff3d43b0368048053bc91bc03f4407fc0"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\gpt_m8_a1.stdout.txt",
+   "sha256": "d1cdc011e9ff76a3a2d4e0d42909b9879c27ed2e60eca31d89bbc160a74c1005"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b3_a1.stdout.txt",
+   "sha256": "e04655b0a25971b0396ec8d34b7bfbdf3d388c31b1d563744438c22fa8257a22"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b4_a1.stdout.txt",
+   "sha256": "7bfc5e6dabdae7733b3f9330f288cf720c54c322ca2e53a32532357e504ef20d"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b5_a1.stdout.txt",
+   "sha256": "242fffed2ba29eaa991f3affcd1e485a48719beb83cfaf0477d7a059aac3af0c"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b6_a1.stdout.txt",
+   "sha256": "b946102edeb9b86cbafad1ccbacab8cc196b3c5ab91ca1bdf640924dc5d736a1"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b7_a1.stdout.txt",
+   "sha256": "2d8930bbd4313a5bfa76095b49a1ac47a29552428c91143c7e4d0d866719fd4b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_b8_a1.stdout.txt",
+   "sha256": "916694029ddf1d9d7e479f00521e8b62f732b4c2f4a1d0b837e4866969cac264"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m3_a1.stdout.txt",
+   "sha256": "281287b1cd5b09642d614e7ec6cabf1be4ac9934980ddb4321c1afce62eace7f"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m4_a1.stdout.txt",
+   "sha256": "47867f9aaca2b1d2e6e3b16d553171eea6fec4935fc946b43ec6857433e60b32"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m5_a1.stdout.txt",
+   "sha256": "7645c2eb42fc0da1f2acec098dcc8d43b25b5a729dde609987ecd59dc4e6d269"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m6_a1.stdout.txt",
+   "sha256": "2e4bdfbea0d3630f6fbd1e162c0f11d3fc73705da5ff3884a4350ddaf8c356e5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m7_a1.stdout.txt",
+   "sha256": "4903dfbb046992505e8c4d0b239deb84ca05b33be8dfe648c32e5f4bc4c807c5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\haiku_m8_a1.stdout.txt",
+   "sha256": "a96859eb71998fd3c9fc519bd708318429c43e0d6affdd18a3d5264c471b9fbe"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b3_a1.stdout.txt",
+   "sha256": "cae8493f9e63e78eaca0f05d3a8757d79b50881b40e777103b10eee8e8fc67c4"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b4_a1.stdout.txt",
+   "sha256": "16783d2112953c490937f0526e60fbb8a0e734a98a8b484a49f48b2f94031370"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b5_a1.stdout.txt",
+   "sha256": "7a4306310d086ec9c8b79ab48fa81e32d3a2a72159777cd880cbb04721fe2c0e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b6_a1.stdout.txt",
+   "sha256": "b78c038e97a5528822f9bb06cca7e8cadba9dca4a96e09f994ed7a2c27c063f2"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b7_a1.stdout.txt",
+   "sha256": "a822e123b7a69e8ea490ce5535ef91e41cfce801f11a9e58e2c7081477fa205a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_b8_a1.stdout.txt",
+   "sha256": "65ccba7d6b14204209c665d3c63c5783a999b4ec3427a613ccc436a4b01bc0a8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m3_a1.stdout.txt",
+   "sha256": "66f296ee0750ee7f4f32192303e1d671f761ef98320478d20eae8c2633ae9cf4"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m4_a1.stdout.txt",
+   "sha256": "14f362eefe9f4817c6b3bb4c639282db2777f3c48818189dcdd35bb30d45230a"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m5_a1.stdout.txt",
+   "sha256": "a0aa46bd4c75964bfb9d9deb24e897ebe726e68169d24fea1db2146cb4751d36"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m6_a1.stdout.txt",
+   "sha256": "122e86e28a9094b638c3ac427c7486487cd42e90e81c242cebf39017475999f5"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m7_a1.stdout.txt",
+   "sha256": "0be137a49d29a30fa3cfb8a173f8940415ae9db6d4977130885a15f3bc183caa"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\opus_m8_a1.stdout.txt",
+   "sha256": "2ca9669ea0953899891b976b92e7e633da9e4b9974ec28341736795a0cc1c614"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b3_a1.stdout.txt",
+   "sha256": "cdaf65cedd4c9468a358126a7ed6ef6e2d2d121fcc560b664118afdd15ac218e"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b4_a1.stdout.txt",
+   "sha256": "17d15db247cedc78e7e294216282d385cfecaf158c7beaa7f135de55bf23db35"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b5_a1.stdout.txt",
+   "sha256": "84b8e9392d3a9edd9d3a4fc256c3c911e05648b522e1633a70127956ad9149ad"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b6_a1.stdout.txt",
+   "sha256": "819361b77af8c7760d62a5984e4890870789695c8e581a6e08c2ad893d979a08"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b7_a1.stdout.txt",
+   "sha256": "5104db4d6da03a40bb0c03db7554e85d265f0df2c4c7dce5415264f1919fbbd7"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_b8_a1.stdout.txt",
+   "sha256": "b250ec1ff2d6dc25e259f45c80c8bf5e96596b97de3c400a7a2d08c665108d98"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m3_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m3_a1.stdout.txt",
+   "sha256": "f69ede20268c22f2596d26bc64517331c88bc0ad1dacc5e15713dbb29002adc8"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m4_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m4_a1.stdout.txt",
+   "sha256": "7820416e58095f8faf3e51c98898c1209cd61f27bc3600ff43f6de1911e5b716"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m5_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m5_a1.stdout.txt",
+   "sha256": "633ec5c560c06c96281d42facde5e967fea1ad36f006b9376b3592de8724b579"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m6_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m6_a1.stdout.txt",
+   "sha256": "65a03a9dd4342eeb70c01f9793eb526a4fd947fec8206f1008c5bffb1cf0098b"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m7_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m7_a1.stdout.txt",
+   "sha256": "e7b42c8ba0e6cb55e3b25b9597f4a174f5a765838f5cc188bbfb39cde93b7411"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m8_a1.stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "outputs\\robot_repair_study\\proposals\\ext5\\transcripts\\sonnet_m8_a1.stdout.txt",
+   "sha256": "1151062a7bf79ae78ac89f46d4154511181b1da514f1cd0f32d477f18fe87605"
+  }
+ ]
+}

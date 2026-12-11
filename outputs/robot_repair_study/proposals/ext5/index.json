@@ -1,0 +1,1879 @@
+{
+ "collected_utc": [
+  "2026-12-11T04:55:28.542490+00:00",
+  "2026-12-11T04:58:24.784274+00:00"
+ ],
+ "sandbox_root": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox",
+ "timeout_s": 900,
+ "candidates": [
+  {
+   "id": "opus_b3",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 3,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.15
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At pick radius 0.80 m, the LIFT target 0.30 m above the cube puts the wrist near the edge of the Panda's reach, so the arm stalls about 2 cm short and LIFT times out. Lowering the lift target to 0.15 m brings it well back inside the reachable workspace. It still clears the 7.58 cm lift threshold by a wide margin, and APPROACH_PLACE and the place-side phases are unaffected except that RETREAT ends lower over the goal.",
+   "expected_risk": "The cube is carried lower during the transfer, and RETREAT stops only 15 cm above the placed cube, which should still be clear for a single-cube table scene. Scenes near 0.85 m that are reach-limited in APPROACH_PICK, not in LIFT, would not be fixed by this change.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:28.544483+00:00",
+     "seconds": 13.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b3_a1_gue8h_g4",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b3_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"lift_height\": 0.15}, \"rationale\": \"At pick radius 0.80 m, the LIFT target 0.30 m above the cube puts the wrist near the edge of the Panda's reach, so the arm stalls about 2 cm short and LIFT times out. Lowering the lift target to 0.15 m brings it well back inside the reachable workspace. It still clears the 7.58 cm lift threshold by a wide margin, and APPROACH_PLACE and the place-side phases are unaffected except that RETREAT ends lower over the goal.\", \"expected_risk\": \"The cube is carried lower during the transfer, and RETREAT stops only 15 cm above the placed cube, which should still be clear for a single-cube table scene. Scenes near 0.85 m that are reach-limited in APPROACH_PICK, not in LIFT, would not be fixed by this change.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b3",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 3,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.15
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80-0.85 m radius the arm is near its reach limit, so the LIFT target 0.3 m above the pick pose settles at about 0.020 m error and misses the 0.015 m tolerance. Lowering the lift offset to 0.15 m puts the target well inside the reachable workspace, while the cube still clears the 7.58 cm lift threshold. The tolerances are left unchanged so placement accuracy is not loosened.",
+   "expected_risk": "A lower carry and retreat height could reduce clearance, but a 5 cm cube on an empty table should be unaffected. If the far-reach error is caused by something other than height, this edit may not fully fix it.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:28.544483+00:00",
+     "seconds": 10.2,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b3_a1_lbc_iakt",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b3_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.15}, \"rationale\": \"At 0.80-0.85 m radius the arm is near its reach limit, so the LIFT target 0.3 m above the pick pose settles at about 0.020 m error and misses the 0.015 m tolerance. Lowering the lift offset to 0.15 m puts the target well inside the reachable workspace, while the cube still clears the 7.58 cm lift threshold. The tolerances are left unchanged so placement accuracy is not loosened.\", \"expected_risk\": \"A lower carry and retreat height could reduce clearance, but a 5 cm cube on an empty table should be unaffected. If the far-reach error is caused by something other than height, this edit may not fully fix it.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b3",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 3,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT target sits 0.3 m above the pick pose, which at 0.80 m radius is likely near the arm's reach or tracking limit, leaving a persistent 0.0203 m error that exceeds the 0.015 m tolerance. Lowering lift_height to 0.2 m still clears the cube well above the 7.58 cm lift threshold while asking the arm for a less demanding pose. The same value also applies to RETREAT, which should be similarly easier to reach.",
+   "expected_risk": "A lower carry height may make the cube drag or collide with obstacles near the table during transport, and it reduces clearance during RETREAT. Scenes already solved at smaller radii should be largely unaffected, since their LIFT targets were already reachable.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:28.544483+00:00",
+     "seconds": 7.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b3_a1_oo6jkm5n",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b3_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"The LIFT target sits 0.3 m above the pick pose, which at 0.80 m radius is likely near the arm's reach or tracking limit, leaving a persistent 0.0203 m error that exceeds the 0.015 m tolerance. Lowering lift_height to 0.2 m still clears the cube well above the 7.58 cm lift threshold while asking the arm for a less demanding pose. The same value also applies to RETREAT, which should be similarly easier to reach.\", \"expected_risk\": \"A lower carry height may make the cube drag or collide with obstacles near the table during transport, and it reduces clearance during RETREAT. Scenes already solved at smaller radii should be largely unaffected, since their LIFT targets were already reachable.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b3",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 3,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 2.5 cm tolerance accommodates the observed 2.03 cm LIFT error with margin for nearby scenes, allowing advancement if orientation and stability requirements also pass. The separate GRASP tolerance remains 1.5 cm.",
+   "expected_risk": "Other phases also advance at larger position errors, potentially reducing placement accuracy against the 3 cm scoring limit. Tool-position tolerance does not guarantee final cube accuracy, so workspace-wide success remains unverified.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:28.544483+00:00",
+     "seconds": 9.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b3_a1_e378jwk1",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b3_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"A 2.5 cm tolerance accommodates the observed 2.03 cm LIFT error with margin for nearby scenes, allowing advancement if orientation and stability requirements also pass. The separate GRASP tolerance remains 1.5 cm.\",\"expected_risk\":\"Other phases also advance at larger position errors, potentially reducing placement accuracy against the 3 cm scoring limit. Tool-position tolerance does not guarantee final cube accuracy, so workspace-wide success remains unverified.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m3",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 3,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT timeout comes from a steady 2.0 cm tracking error at the far-reach pose, just above the 1.5 cm tolerance, so raising position_tolerance to 3.0 cm lets LIFT converge; changing grasp_position_tolerance alone never had any effect. This exact combination (edit 46) gave the best measured tradeoff in memory: +20/-0 on target scenes, only 2 of 73 workspace successes broken, and 8 of 17 workspace failures fixed.",
+   "expected_risk": "The looser tolerance also applies to DESCEND_PLACE, so the cube may be released up to about 3 cm off target, which could push a few borderline workspace scenes past the 3 cm goal limit (the 2 broken scenes were likely of this kind).",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:41.645438+00:00",
+     "seconds": 11.6,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m3_a1_3ka0__n6",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m3_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT timeout comes from a steady 2.0 cm tracking error at the far-reach pose, just above the 1.5 cm tolerance, so raising position_tolerance to 3.0 cm lets LIFT converge; changing grasp_position_tolerance alone never had any effect. This exact combination (edit 46) gave the best measured tradeoff in memory: +20/-0 on target scenes, only 2 of 73 workspace successes broken, and 8 of 17 workspace failures fixed.\", \"expected_risk\": \"The looser tolerance also applies to DESCEND_PLACE, so the cube may be released up to about 3 cm off target, which could push a few borderline workspace scenes past the 3 cm goal limit (the 2 broken scenes were likely of this kind).\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m3",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 3,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase times out at 0.0203 m error against the 0.015 m tolerance, so loosening position_tolerance to 0.03 lets it converge. Earlier edit #46 used these same values and newly solved 20 of 30 target scenes with none newly failed. It also broke only 2 of the 73 workspace successes, which is among the lowest of the edits that improved the target scenes.",
+   "expected_risk": "A looser tolerance at the place phases can release the cube 3-4.7 cm from the goal, which is how the earlier edits broke workspace scenes. Edit #46 broke 2 of the 73 workspace successes, so I expect a similar small loss.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:38.753287+00:00",
+     "seconds": 8.7,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m3_a1_3t0xn6of",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m3_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase times out at 0.0203 m error against the 0.015 m tolerance, so loosening position_tolerance to 0.03 lets it converge. Earlier edit #46 used these same values and newly solved 20 of 30 target scenes with none newly failed. It also broke only 2 of the 73 workspace successes, which is among the lowest of the edits that improved the target scenes.\", \"expected_risk\": \"A looser tolerance at the place phases can release the cube 3-4.7 cm from the goal, which is how the earlier edits broke workspace scenes. Edit #46 broke 2 of the 73 workspace successes, so I expect a similar small loss.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m3",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 3,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT timeout happens because the tool settles at 0.0203 m error, just above the 0.015 m convergence tolerance, which applies to LIFT and the other non-grasp phases. Raising position_tolerance to 0.03 lets LIFT converge, and setting grasp_position_tolerance to 0.019 keeps the grasp tolerance tight. This exact combination was tested as edit 46: it solved all 20 target scenes, broke 2 of 73 workspace successes, and fixed 8 of 17 workspace failures.",
+   "expected_risk": "Two workspace scenes that currently succeed may still break, and the looser 0.03 m tolerance can let phases advance with the tool a few centimeters off, which may push the final placement past the 3 cm scoring limit.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:35.984393+00:00",
+     "seconds": 8.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m3_a1_9x1slypv",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m3_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT timeout happens because the tool settles at 0.0203 m error, just above the 0.015 m convergence tolerance, which applies to LIFT and the other non-grasp phases. Raising position_tolerance to 0.03 lets LIFT converge, and setting grasp_position_tolerance to 0.019 keeps the grasp tolerance tight. This exact combination was tested as edit 46: it solved all 20 target scenes, broke 2 of 73 workspace successes, and fixed 8 of 17 workspace failures.\", \"expected_risk\": \"Two workspace scenes that currently succeed may still break, and the looser 0.03 m tolerance can let phases advance with the tool a few centimeters off, which may push the final placement past the 3 cm scoring limit.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m3",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 3,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.022 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. This is a smaller relaxation than the tested 0.025\u20130.033 m settings and preserves the separate GRASP tolerance.",
+   "expected_risk": "This untested value also relaxes placement convergence, potentially causing final cube errors beyond 3 cm. Zero regressions cannot be guaranteed: every previously tested target-improving edit broke existing workspace successes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:37.692447+00:00",
+     "seconds": 13.9,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m3_a1_7mbjgv9q",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m3_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"A 0.022 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. This is a smaller relaxation than the tested 0.025\u20130.033 m settings and preserves the separate GRASP tolerance.\",\"expected_risk\":\"This untested value also relaxes placement convergence, potentially causing final cube errors beyond 3 cm. Zero regressions cannot be guaranteed: every previously tested target-improving edit broke existing workspace successes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_b4",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 4,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.15
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80-0.85 m radius, the LIFT target 0.3 m above the cube sits near the Panda's reach limit with a top-down grasp. There, with the added cube load, the arm settles about 2 cm short and never converges, even though the unloaded APPROACH_PICK at the same height does. Lowering lift_height to 0.15 m pulls that target back into the well-conditioned workspace while still lifting the cube far above the 7.58 cm threshold; RETREAT at the 0.5 m-radius goal also stays easily reachable and clears more than 8 cm.",
+   "expected_risk": "A lower carry height could let the cube or fingers brush the table during the move to the place approach pose if motion generation cuts low, though the 0.3 m approach_height above the goal should keep that path elevated. If the far-radius error comes from orientation or reach limits rather than height, the edit may only partially fix those scenes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:53.273057+00:00",
+     "seconds": 11.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b4_a1_opibo0v0",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.15}, \"rationale\": \"At 0.80-0.85 m radius, the LIFT target 0.3 m above the cube sits near the Panda's reach limit with a top-down grasp. There, with the added cube load, the arm settles about 2 cm short and never converges, even though the unloaded APPROACH_PICK at the same height does. Lowering lift_height to 0.15 m pulls that target back into the well-conditioned workspace while still lifting the cube far above the 7.58 cm threshold; RETREAT at the 0.5 m-radius goal also stays easily reachable and clears more than 8 cm.\", \"expected_risk\": \"A lower carry height could let the cube or fingers brush the table during the move to the place approach pose if motion generation cuts low, though the 0.3 m approach_height above the goal should keep that path elevated. If the far-radius error comes from orientation or reach limits rather than height, the edit may only partially fix those scenes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b4",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 4,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2,
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At radius 0.80 m or more, the LIFT target 0.3 m above the pick pose is near the arm's reach limit, so the tool stalls at 0.0203 m error and times out. Lowering lift_height to 0.2 puts the target well inside the reachable workspace, and a slightly looser position_tolerance of 0.022 accepts residual stall error, while grasp_position_tolerance stays at 0.015 so grasp precision is unchanged.",
+   "expected_risk": "A looser tolerance in DESCEND_PLACE could release the cube up to about 2 cm off target, which is still inside the 3 cm goal tolerance. A lower lift height slightly reduces clearance over the table, but 0.2 m is ample for a 5 cm cube.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:47.456673+00:00",
+     "seconds": 10.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b4_a1_7jn0_rae",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2, \"position_tolerance\": 0.022}, \"rationale\": \"At radius 0.80 m or more, the LIFT target 0.3 m above the pick pose is near the arm's reach limit, so the tool stalls at 0.0203 m error and times out. Lowering lift_height to 0.2 puts the target well inside the reachable workspace, and a slightly looser position_tolerance of 0.022 accepts residual stall error, while grasp_position_tolerance stays at 0.015 so grasp precision is unchanged.\", \"expected_risk\": \"A looser tolerance in DESCEND_PLACE could release the cube up to about 2 cm off target, which is still inside the 3 cm goal tolerance. A lower lift height slightly reduces clearance over the table, but 0.2 m is ample for a 5 cm cube.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "sonnet_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b4",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 4,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failing run lifts the cube and then stalls in LIFT with a 0.0203 m error against a 0.015 m tolerance, so the arm cannot hold the 0.3 m vertical offset at this far reach within 5 s. Lowering lift_height to 0.2 reduces the vertical demand on the arm in LIFT and RETREAT, and the cube is already above the 7.58 cm threshold once grasped. This edit does not touch the approach, descend or grasp tolerances, so the other phases are unaffected.",
+   "expected_risk": "The carry height drops, which could bring the cube closer to nearby obstacles on some scenes, and I have not verified convergence in simulation. Scenes that already pass use the same lift, so they should be largely unaffected, but this is inferred from the code rather than tested.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:44.378159+00:00",
+     "seconds": 8.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b4_a1_mwt9jg8c",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"The failing run lifts the cube and then stalls in LIFT with a 0.0203 m error against a 0.015 m tolerance, so the arm cannot hold the 0.3 m vertical offset at this far reach within 5 s. Lowering lift_height to 0.2 reduces the vertical demand on the arm in LIFT and RETREAT, and the cube is already above the 7.58 cm threshold once grasped. This edit does not touch the approach, descend or grasp tolerances, so the other phases are unaffected.\", \"expected_risk\": \"The carry height drops, which could bring the cube closer to nearby obstacles on some scenes, and I have not verified convergence in simulation. Scenes that already pass use the same lift, so they should be largely unaffected, but this is inferred from the code rather than tested.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b4",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 4,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation convergence and stability checks also pass. The separate GRASP tolerance remains 0.015 m.",
+   "expected_risk": "Other phases, including placement and release, may advance with larger position errors, reducing margin against the 3 cm goal requirement. Workspace-wide success remains unverified.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:51.641584+00:00",
+     "seconds": 10.9,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b4_a1__tv3h8mo",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b4_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation convergence and stability checks also pass. The separate GRASP tolerance remains 0.015 m.\",\"expected_risk\":\"Other phases, including placement and release, may advance with larger position errors, reducing margin against the 3 cm goal requirement. Workspace-wide success remains unverified.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m4",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 4,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80-0.85 m reach the LIFT target (pick + 0.3 m) is at the edge of the arm's workspace and settles about 2 cm off, so a 3 cm convergence tolerance lets LIFT complete instead of timing out. In memory, this exact edit (#46) solved 20 of 20 failing target scenes with no new target failures and broke only 2 workspace successes, the best tradeoff of all 50 edits. The grasp tolerance change has never had a measurable effect on its own, so this matches the tested configuration.",
+   "expected_risk": "The looser tolerance also applies to DESCEND_PLACE and RELEASE, so the cube could occasionally be released 3-4 cm from the goal, which is the dominant failure mode seen in broken workspace runs. Based on the earlier test, expect about 2 regressions out of 73.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:05.044306+00:00",
+     "seconds": 16.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m4_a1_07b5oozs",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"At 0.80-0.85 m reach the LIFT target (pick + 0.3 m) is at the edge of the arm's workspace and settles about 2 cm off, so a 3 cm convergence tolerance lets LIFT complete instead of timing out. In memory, this exact edit (#46) solved 20 of 20 failing target scenes with no new target failures and broke only 2 workspace successes, the best tradeoff of all 50 edits. The grasp tolerance change has never had a measurable effect on its own, so this matches the tested configuration.\", \"expected_risk\": \"The looser tolerance also applies to DESCEND_PLACE and RELEASE, so the cube could occasionally be released 3-4 cm from the goal, which is the dominant failure mode seen in broken workspace runs. Based on the earlier test, expect about 2 regressions out of 73.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m4",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 4,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase times out with a tool error of 0.0203 m against a 0.015 m tolerance, so loosening position_tolerance lets the phase converge. Edit 46 used exactly these values and gave +20/-0 on the target scenes while breaking only 2 workspace successes, the fewest among the tolerance edits that fixed the target scenes. Edits that changed only grasp_position_tolerance broke nothing, so 0.019 should add no risk.",
+   "expected_risk": "A looser tolerance can release the cube slightly off the goal, so a few borderline workspace scenes may end 3 cm or more from the goal (2 such breaks in edit 46). Edit 46 also fixed 8 of 17 existing workspace failures, so the net workspace effect should still be positive.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:57.479378+00:00",
+     "seconds": 7.5,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m4_a1_ytlodw3b",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase times out with a tool error of 0.0203 m against a 0.015 m tolerance, so loosening position_tolerance lets the phase converge. Edit 46 used exactly these values and gave +20/-0 on the target scenes while breaking only 2 workspace successes, the fewest among the tolerance edits that fixed the target scenes. Edits that changed only grasp_position_tolerance broke nothing, so 0.019 should add no risk.\", \"expected_risk\": \"A looser tolerance can release the cube slightly off the goal, so a few borderline workspace scenes may end 3 cm or more from the goal (2 such breaks in edit 46). Edit 46 also fixed 8 of 17 existing workspace failures, so the net workspace effect should still be positive.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m4",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 4,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.033
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failing LIFT phase timed out with a 0.0203 m tool error against the 0.015 m tolerance, so loosening position_tolerance lets the lift phase converge while the cube is still held. Edit 6 (position_tolerance = 0.033, alone) solved 19 of the 30 near-failure scenes with none newly failed, and broke only 3 of 73 workspace successes. Changing only this parameter also leaves grasp_position_tolerance at its current value, so the grasp check is unaffected.",
+   "expected_risk": "The looser tolerance could let some runs advance early and end with the cube 3.0 cm or more from the goal, the failure mode behind most of the earlier workspace breaks. Edit 6's results come from a single fixed panel, so they may not carry over to the hidden test scenes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:55:52.741454+00:00",
+     "seconds": 8.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m4_a1_cuep05c8",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m4_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.033}, \"rationale\": \"The failing LIFT phase timed out with a 0.0203 m tool error against the 0.015 m tolerance, so loosening position_tolerance lets the lift phase converge while the cube is still held. Edit 6 (position_tolerance = 0.033, alone) solved 19 of the 30 near-failure scenes with none newly failed, and broke only 3 of 73 workspace successes. Changing only this parameter also leaves grasp_position_tolerance at its current value, so the grasp check is unaffected.\", \"expected_risk\": \"The looser tolerance could let some runs advance early and end with the cube 3.0 cm or more from the goal, the failure mode behind most of the earlier workspace breaks. Edit 6's results come from a single fixed panel, so they may not carry over to the hidden test scenes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m4",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 4,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.022 m tolerance exceeds the observed LIFT error of 0.0203 m by 1.7 mm, allowing advancement if orientation and stability requirements also hold. This is a smaller relaxation than the previously tested 0.025\u20130.033 m values and leaves GRASP tolerance unchanged.",
+   "expected_risk": "The tolerance also affects descent and release, so placement errors could still break existing successes. This untested value cannot guarantee regression-free performance.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:02.545195+00:00",
+     "seconds": 13.3,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m4_a1_lf8nhsse",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m4_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"A 0.022 m tolerance exceeds the observed LIFT error of 0.0203 m by 1.7 mm, allowing advancement if orientation and stability requirements also hold. This is a smaller relaxation than the previously tested 0.025\u20130.033 m values and leaves GRASP tolerance unchanged.\",\"expected_risk\":\"The tolerance also affects descent and release, so placement errors could still break existing successes. This untested value cannot guarantee regression-free performance.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_b5",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 5,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.15,
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80\u20130.85 m radius, a lift target 0.30 m above the cube puts the wrist near the Panda's reach limit, and the extra load of the grasped cube leaves a steady 2 cm tool error. Lowering lift_height to 0.15 m brings the LIFT target back to roughly the arm extension that already converged during DESCEND/GRASP, and it still clears the 7.58 cm lift threshold. Raising position_tolerance slightly to 0.022 m adds margin in case some steady-state error remains at the extreme radius.",
+   "expected_risk": null,
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:21.071271+00:00",
+     "seconds": 26.6,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b5_a1_dfdb0aas",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b5_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"lift_height\": 0.15, \"position_tolerance\": 0.022}, \"rationale\": \"At 0.80\u20130.85 m radius, a lift target 0.30 m above the cube puts the wrist near the Panda's reach limit, and the extra load of the grasped cube leaves a steady 2 cm tool error. Lowering lift_height to 0.15 m brings the LIFT target back to roughly the arm extension that already converged during DESCEND/GRASP, and it still clears the 7.58 cm lift threshold. Raising position_tolerance slightly to 0.022 m adds margin in case some steady-state error remains at the extreme radius.\"}, \"expected_risk\": \"A lower carry height could bring the cube closer to obstacles while moving to the place pose, and the looser tolerance may let DESCEND_PLACE release up to about 2 cm off target, which still fits inside the 3 cm goal window.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": null,
+   "run": true,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b5",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 5,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2,
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80-0.85 m reach the arm stalls in LIFT with a steady error of about 0.020 m, which is just over the 0.015 m tolerance. Raising position_tolerance to 0.025 accepts that residual error, and lowering lift_height to 0.2 moves the LIFT target closer to the arm's reach limit so the error shrinks. The cube still clears the 7.58 cm lift requirement by a wide margin.",
+   "expected_risk": "A looser tolerance in the other phases could make handoffs slightly less precise, but 2.5 cm is well inside the 3 cm goal window. A lower lift height leaves less clearance while carrying, which is minor on a flat table.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:05.027238+00:00",
+     "seconds": 8.3,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b5_a1_9hm5o3xm",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b5_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.025, \"lift_height\": 0.2}, \"rationale\": \"At 0.80-0.85 m reach the arm stalls in LIFT with a steady error of about 0.020 m, which is just over the 0.015 m tolerance. Raising position_tolerance to 0.025 accepts that residual error, and lowering lift_height to 0.2 moves the LIFT target closer to the arm's reach limit so the error shrinks. The cube still clears the 7.58 cm lift requirement by a wide margin.\", \"expected_risk\": \"A looser tolerance in the other phases could make handoffs slightly less precise, but 2.5 cm is well inside the 3 cm goal window. A lower lift height leaves less clearance while carrying, which is minor on a flat table.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": null,
+   "run": true,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b5",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 5,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.15
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At radius 0.80 m, the LIFT target sits 0.3 m above the pick pose, about 0.85 m from the base, which is at the edge of the Panda's reach and likely explains the persistent 0.0203 m error. Lowering lift_height to 0.15 m moves that target to about 0.82 m from the base, which should be reachable, and still clears the 7.58 cm lift threshold. Since lift_height is not used in the GRASP or convergence checks for the pick and place poses, it leaves the grasp and placement tolerances unchanged.",
+   "expected_risk": "Carrying the cube lower could reduce clearance over obstacles or cause the cube to drag, and scenes at 0.85 m may still be out of reach. Other scenes with lift_height 0.3 may shift in timing or outcome, so the workspace sweep should be checked.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:01.503491+00:00",
+     "seconds": 10.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b5_a1_siff_05r",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b5_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.15}, \"rationale\": \"At radius 0.80 m, the LIFT target sits 0.3 m above the pick pose, about 0.85 m from the base, which is at the edge of the Panda's reach and likely explains the persistent 0.0203 m error. Lowering lift_height to 0.15 m moves that target to about 0.82 m from the base, which should be reachable, and still clears the 7.58 cm lift threshold. Since lift_height is not used in the GRASP or convergence checks for the pick and place poses, it leaves the grasp and placement tolerances unchanged.\", \"expected_risk\": \"Carrying the cube lower could reduce clearance over obstacles or cause the cube to drag, and scenes at 0.85 m may still be out of reach. Other scenes with lift_height 0.3 may shift in timing or outcome, so the workspace sweep should be checked.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b5",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 5,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. The separate GRASP tolerance remains at 0.015 m.",
+   "expected_risk": "Other phases can advance with larger position errors, potentially reducing placement accuracy within the 0.03 m scoring limit. Workspace-wide success still requires validation.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:15.821284+00:00",
+     "seconds": 11.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b5_a1_d7d6tkwu",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b5_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. The separate GRASP tolerance remains at 0.015 m.\",\"expected_risk\":\"Other phases can advance with larger position errors, potentially reducing placement accuracy within the 0.03 m scoring limit. Workspace-wide success still requires validation.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m5",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 5,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At radius 0.80-0.85 m the arm is near its reach limit and settles about 2 cm off the LIFT target (0.0203 m error), so the 0.015 m convergence tolerance can never be met and LIFT times out. Raising position_tolerance to 0.03 lets these near-limit poses converge; in the history this exact edit (#46) gave the best result, +20/-0 on target scenes (all 20 unsolved) with only 2 workspace successes broken and 8 failures fixed. grasp_position_tolerance changes have had no measurable effect in any edit, so 0.019 just reproduces the tested configuration while keeping GRASP accuracy reasonable.",
+   "expected_risk": "A looser tolerance also applies to DESCEND_PLACE, so the cube could be released up to ~3 cm from the goal, which risks the 3 cm scoring limit on a few scenes (the dominant failure mode in broken runs). The observed breakage (2 of 73) is close to the baseline's run-to-run flakiness, so this risk appears small.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:47.710461+00:00",
+     "seconds": 12.6,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m5_a1_zy0vw58b",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m5_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"At radius 0.80-0.85 m the arm is near its reach limit and settles about 2 cm off the LIFT target (0.0203 m error), so the 0.015 m convergence tolerance can never be met and LIFT times out. Raising position_tolerance to 0.03 lets these near-limit poses converge; in the history this exact edit (#46) gave the best result, +20/-0 on target scenes (all 20 unsolved) with only 2 workspace successes broken and 8 failures fixed. grasp_position_tolerance changes have had no measurable effect in any edit, so 0.019 just reproduces the tested configuration while keeping GRASP accuracy reasonable.\", \"expected_risk\": \"A looser tolerance also applies to DESCEND_PLACE, so the cube could be released up to ~3 cm from the goal, which risks the 3 cm scoring limit on a few scenes (the dominant failure mode in broken runs). The observed breakage (2 of 73) is close to the baseline's run-to-run flakiness, so this risk appears small.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m5",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 5,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase stalls at 0.0203 m error against a 0.015 m tolerance, so loosening position_tolerance to 0.03 lets LIFT converge at long reach. In the edit history, this exact pair solved 20 of the 30 target scenes with no new target failures, broke only 2 of 73 workspace successes, and fixed 8 of 17 workspace failures. That was the best trade-off of the 50 edits.",
+   "expected_risk": "A looser tolerance in the place phases can release the cube a little farther from the goal, which may push a couple of near-limit workspace scenes past the 3 cm bound. The 10 target scenes that remain unsolved are not expected to change.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:13.376608+00:00",
+     "seconds": 7.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m5_a1_7hpg_8nt",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m5_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase stalls at 0.0203 m error against a 0.015 m tolerance, so loosening position_tolerance to 0.03 lets LIFT converge at long reach. In the edit history, this exact pair solved 20 of the 30 target scenes with no new target failures, broke only 2 of 73 workspace successes, and fixed 8 of 17 workspace failures. That was the best trade-off of the 50 edits.\", \"expected_risk\": \"A looser tolerance in the place phases can release the cube a little farther from the goal, which may push a couple of near-limit workspace scenes past the 3 cm bound. The 10 target scenes that remain unsolved are not expected to change.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m5",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 5,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT timeout at 0.0203 m error is just above the 0.015 m convergence tolerance, so loosening the tolerance for non-grasp phases lets the lift converge. Loosening the grasp tolerance to 0.019 keeps the grasp phase in line with it. In memory, edit 46 with these values solved all 20 target scenes and broke 2 of 73 workspace successes.",
+   "expected_risk": "Looser tolerances may let the controller advance with the tool up to 3 cm off target, which can leave the cube outside the 3 cm goal window at release. Memory shows the panel results but not a guarantee on new scenes, so the workspace check is still needed.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:11.547037+00:00",
+     "seconds": 7.9,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m5_a1_g3uhflcq",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m5_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT timeout at 0.0203 m error is just above the 0.015 m convergence tolerance, so loosening the tolerance for non-grasp phases lets the lift converge. Loosening the grasp tolerance to 0.019 keeps the grasp phase in line with it. In memory, edit 46 with these values solved all 20 target scenes and broke 2 of 73 workspace successes.\", \"expected_risk\": \"Looser tolerances may let the controller advance with the tool up to 3 cm off target, which can leave the cube outside the 3 cm goal window at release. Memory shows the panel results but not a guarantee on new scenes, so the workspace check is still needed.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m5",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 5,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "This gives the observed 0.0203 m LIFT error 1.7 mm of convergence margin. Relaxing this parameter produced the strongest target improvements in earlier tests; 0.022 is more conservative than the tested 0.025\u20130.033 values. GRASP retains its separate 0.015 m tolerance.",
+   "expected_risk": "Earlier transitions in descent and release could still degrade placement accuracy and break existing successes. This untested value cannot guarantee zero regressions or resolve nearby scenes with larger residual errors.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:26.854921+00:00",
+     "seconds": 18.5,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m5_a1_ec0en8jt",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m5_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"This gives the observed 0.0203 m LIFT error 1.7 mm of convergence margin. Relaxing this parameter produced the strongest target improvements in earlier tests; 0.022 is more conservative than the tested 0.025\u20130.033 values. GRASP retains its separate 0.015 m tolerance.\",\"expected_risk\":\"Earlier transitions in descent and release could still degrade placement accuracy and break existing successes. This untested value cannot guarantee zero regressions or resolve nearby scenes with larger residual errors.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_b6",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 6,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT target at radius 0.80 m and 0.3 m height is the same pose APPROACH_PICK already reached, so the 0.0203 m residual is most likely a steady-state offset from carrying the cube near the edge of the arm's reach, not an unreachable target. Raising the non-grasp convergence tolerance to 0.025 m lets LIFT advance with margin over the observed error, while GRASP keeps its separate 0.015 m tolerance so pick alignment is unchanged. Final placement accuracy is mostly set by the motion generator still tracking the exact place pose during the stability and dwell windows, and 2.5 cm stays inside the 3 cm scoring radius.",
+   "expected_risk": "DESCEND_PLACE and RELEASE may now trigger up to about 1 cm earlier, so the cube could be released slightly high or off-center and settle closer to the 3 cm goal limit. If the far-reach error grows past 0.025 m at radius 0.85 m, those scenes could still time out.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:00.307065+00:00",
+     "seconds": 15.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b6_a1_i33fhtau",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b6_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.025}, \"rationale\": \"The LIFT target at radius 0.80 m and 0.3 m height is the same pose APPROACH_PICK already reached, so the 0.0203 m residual is most likely a steady-state offset from carrying the cube near the edge of the arm's reach, not an unreachable target. Raising the non-grasp convergence tolerance to 0.025 m lets LIFT advance with margin over the observed error, while GRASP keeps its separate 0.015 m tolerance so pick alignment is unchanged. Final placement accuracy is mostly set by the motion generator still tracking the exact place pose during the stability and dwell windows, and 2.5 cm stays inside the 3 cm scoring radius.\", \"expected_risk\": \"DESCEND_PLACE and RELEASE may now trigger up to about 1 cm earlier, so the cube could be released slightly high or off-center and settle closer to the 3 cm goal limit. If the far-reach error grows past 0.025 m at radius 0.85 m, those scenes could still time out.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b6",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 6,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failure is in LIFT at radius 0.8 m. The target 0.3 m above the pick pose sits near the edge of the arm's reach, leaving a steady 2 cm error that never meets the 1.5 cm tolerance. Lowering lift_height to 0.2 puts the target well inside the reachable workspace and still clears the table and the 7.58 cm lift threshold. I left the tolerances alone so placement precision stays unchanged.",
+   "expected_risk": "A lower carry height gives less clearance over the table when moving to the place pose, though 0.2 m is still ample for a 5 cm cube. RETREAT also uses this height, but it is a short, unloaded move and should be unaffected.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:21.146877+00:00",
+     "seconds": 9.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b6_a1_wz_jgzqk",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b6_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"The failure is in LIFT at radius 0.8 m. The target 0.3 m above the pick pose sits near the edge of the arm's reach, leaving a steady 2 cm error that never meets the 1.5 cm tolerance. Lowering lift_height to 0.2 puts the target well inside the reachable workspace and still clears the table and the 7.58 cm lift threshold. I left the tolerances alone so placement precision stays unchanged.\", \"expected_risk\": \"A lower carry height gives less clearance over the table when moving to the place pose, though 0.2 m is still ample for a 5 cm cube. RETREAT also uses this height, but it is a short, unloaded move and should be unaffected.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b6",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 6,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT timeout happened with a 0.0203 m tool error against a 0.015 m tolerance, so the arm reached the lift target but never counted as converged. Raising position_tolerance to 0.022 clears that error with a small margin, and grasp_position_tolerance stays at 0.015, so grasping is unchanged. This keeps the tolerance tight enough for the placement stages.",
+   "expected_risk": "Looser tolerance in the approach, descend and place phases may leave the cube up to about 2.2 cm from the goal, which is close to the 3.0 cm scoring limit. If the 0.0203 m error is systematic tracking lag rather than noise, this edit may not fix the far-radius scenes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:19.402154+00:00",
+     "seconds": 7.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b6_a1_9a3qgs12",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b6_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.022}, \"rationale\": \"The LIFT timeout happened with a 0.0203 m tool error against a 0.015 m tolerance, so the arm reached the lift target but never counted as converged. Raising position_tolerance to 0.022 clears that error with a small margin, and grasp_position_tolerance stays at 0.015, so grasping is unchanged. This keeps the tolerance tight enough for the placement stages.\", \"expected_risk\": \"Looser tolerance in the approach, descend and place phases may leave the cube up to about 2.2 cm from the goal, which is close to the 3.0 cm scoring limit. If the 0.0203 m error is systematic tracking lag rather than noise, this edit may not fix the far-radius scenes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b6",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 6,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The observed LIFT error of 0.0203 m falls within a 0.025 m tolerance, allowing advancement if orientation and stability requirements also hold. The separately stored GRASP tolerance remains 0.015 m, preserving its convergence requirement.",
+   "expected_risk": "Looser convergence in descent and release could reduce placement accuracy within the 3 cm scoring limit. Success across the workspace remains unverified.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:45.343730+00:00",
+     "seconds": 10.0,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b6_a1_hv0qvlrl",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b6_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"The observed LIFT error of 0.0203 m falls within a 0.025 m tolerance, allowing advancement if orientation and stability requirements also hold. The separately stored GRASP tolerance remains 0.015 m, preserving its convergence requirement.\",\"expected_risk\":\"Looser convergence in descent and release could reduce placement accuracy within the 3 cm scoring limit. Success across the workspace remains unverified.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m6",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 6,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.024
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase stalls with a steady 2.03 cm residual at 0.80-0.85 m radius, most likely because the arm is near its reach limit at lift height, so a convergence tolerance just above that residual (with margin for the slightly farther scenes) lets LIFT advance. History shows that loosening position_tolerance to 0.025-0.033 solves 17-20 of the 20 failing target scenes. The cheaper edits (lift_height, approach_height) only reach +5. I chose a value lower than the 0.03 of edit #46 because most broken workspace runs ended with the cube 3-4.7 cm off goal, which is consistent with a looser tolerance letting DESCEND_PLACE hand off to RELEASE while the arm is still off target.",
+   "expected_risk": null,
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:15.273770+00:00",
+     "seconds": 16.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m6_a1_nbwh0zkw",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m6_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"position_tolerance\": 0.024}, \"rationale\": \"The LIFT phase stalls with a steady 2.03 cm residual at 0.80-0.85 m radius, most likely because the arm is near its reach limit at lift height, so a convergence tolerance just above that residual (with margin for the slightly farther scenes) lets LIFT advance. History shows that loosening position_tolerance to 0.025-0.033 solves 17-20 of the 20 failing target scenes. The cheaper edits (lift_height, approach_height) only reach +5. I chose a value lower than the 0.03 of edit #46 because most broken workspace runs ended with the cube 3-4.7 cm off goal, which is consistent with a looser tolerance letting DESCEND_PLACE hand off to RELEASE while the arm is still off target.\"}\n```\n\n```json\n{\"expected_risk\": \"A looser tolerance in DESCEND_PLACE could still let the gripper open a couple of centimetres from the goal on marginal workspace scenes, so 2-4 workspace regressions are plausible. The farthest target scenes (around 0.85 m) may have residuals above 2.4 cm and stay unsolved.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": null,
+   "run": true,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m6",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 6,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase stalls at a 0.0203 m error against a 0.015 m tolerance, so loosening position_tolerance to 0.03 lets the phase converge and advance. This exact edit (#46) was the best tested: it newly solved 20 of 30 target scenes with none newly failed, broke only 2 of 73 workspace successes, and fixed 8 of 17 workspace failures. The grasp tolerance change alone had no measurable effect in earlier edits, so it adds no risk.",
+   "expected_risk": "A looser tolerance can release the cube slightly off target, so 1-2 workspace scenes that currently land within 3 cm of the goal may end up outside it. About 10 target scenes may stay unsolved.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:30.576201+00:00",
+     "seconds": 7.5,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m6_a1_rys784yi",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m6_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase stalls at a 0.0203 m error against a 0.015 m tolerance, so loosening position_tolerance to 0.03 lets the phase converge and advance. This exact edit (#46) was the best tested: it newly solved 20 of 30 target scenes with none newly failed, broke only 2 of 73 workspace successes, and fixed 8 of 17 workspace failures. The grasp tolerance change alone had no measurable effect in earlier edits, so it adds no risk.\", \"expected_risk\": \"A looser tolerance can release the cube slightly off target, so 1-2 workspace scenes that currently land within 3 cm of the goal may end up outside it. About 10 target scenes may stay unsolved.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m6",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 6,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failing LIFT phase uses position_tolerance, and its 0.0203 m error sits just above the 0.015 m limit, so loosening that tolerance lets the phase converge. Edit 46 made this same change and solved 20 of 30 target scenes without losing any, while breaking only 2 of 73 workspace successes and fixing 8 of 17 workspace failures. The grasp tolerance is kept at the tested 0.019 so that the GRASP phase stays tighter than the other phases.",
+   "expected_risk": "Edit 46 was scored on one fixed panel of 90 scenes, so these counts are noisy and the two broken workspace successes may not hold on the test scenes. A looser tolerance can let the tool settle a few centimetres off target, which could push some runs past the 3.0 cm placement limit in scoring.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:27.170542+00:00",
+     "seconds": 7.3,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m6_a1_v9i_wxga",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m6_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The failing LIFT phase uses position_tolerance, and its 0.0203 m error sits just above the 0.015 m limit, so loosening that tolerance lets the phase converge. Edit 46 made this same change and solved 20 of 30 target scenes without losing any, while breaking only 2 of 73 workspace successes and fixing 8 of 17 workspace failures. The grasp tolerance is kept at the tested 0.019 so that the GRASP phase stays tighter than the other phases.\", \"expected_risk\": \"Edit 46 was scored on one fixed panel of 90 scenes, so these counts are noisy and the two broken workspace successes may not hold on the test scenes. A looser tolerance can let the tool settle a few centimetres off target, which could push some runs past the 3.0 cm placement limit in scoring.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m6",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 6,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.022 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. This targets the failing convergence check with less relaxation than the previously tested 0.025\u20130.033 m settings, while preserving the separate GRASP tolerance.",
+   "expected_risk": "The tolerance also affects descent and release, so placement accuracy could worsen and break existing successes. This untested value cannot guarantee zero regressions or resolve nearby scenes with larger residual errors.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:55.302133+00:00",
+     "seconds": 14.2,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m6_a1_rzdobiuz",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m6_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"A 0.022 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability requirements also hold. This targets the failing convergence check with less relaxation than the previously tested 0.025\u20130.033 m settings, while preserving the separate GRASP tolerance.\",\"expected_risk\":\"The tolerance also affects descent and release, so placement accuracy could worsen and break existing successes. This untested value cannot guarantee zero regressions or resolve nearby scenes with larger residual errors.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_b7",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 7,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "APPROACH_PICK converges at the same 0.3 m offset above this pick pose, so the LIFT failure is a steady 2 cm tracking error with the cube held near full arm extension, not an unreachable target. Raising the non-grasp tolerance to 2.5 cm lets LIFT converge and the sequence continue, while GRASP keeps its own 1.5 cm tolerance so pick precision is unchanged. In the other phases the arm controller keeps tracking the exact target during the stability and dwell windows, so the final placement error should stay well inside the 3 cm goal radius.",
+   "expected_risk": "DESCEND_PLACE and RELEASE could advance with up to 2.5 cm residual error, which may cause a slightly offset or higher drop on goal scenes that are near the scoring margin. If the steady LIFT error at radii up to 0.85 m grows beyond 2.5 cm, those scenes would still time out.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:31.645965+00:00",
+     "seconds": 14.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b7_a1_vivqdek2",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b7_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"position_tolerance\": 0.025}, \"rationale\": \"APPROACH_PICK converges at the same 0.3 m offset above this pick pose, so the LIFT failure is a steady 2 cm tracking error with the cube held near full arm extension, not an unreachable target. Raising the non-grasp tolerance to 2.5 cm lets LIFT converge and the sequence continue, while GRASP keeps its own 1.5 cm tolerance so pick precision is unchanged. In the other phases the arm controller keeps tracking the exact target during the stability and dwell windows, so the final placement error should stay well inside the 3 cm goal radius.\", \"expected_risk\": \"DESCEND_PLACE and RELEASE could advance with up to 2.5 cm residual error, which may cause a slightly offset or higher drop on goal scenes that are near the scoring margin. If the steady LIFT error at radii up to 0.85 m grows beyond 2.5 cm, those scenes would still time out.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b7",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 7,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2,
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT target (pick z + 0.3 m) at 0.80-0.85 m radius is near the edge of the arm's reach, so the tool stalls about 2 cm short and times out. Lowering lift_height to 0.2 m puts the target in a better-conditioned part of the workspace, and raising position_tolerance to 0.022 m accepts the observed 0.0203 m residual. grasp_position_tolerance is left at 0.015, so grasp precision is unchanged.",
+   "expected_risk": "A looser tolerance could slightly reduce placement precision, but the 3 cm goal window should still be met. A lower lift height leaves less clearance over the table, but 0.2 m is well above the 7.58 cm lift requirement.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:38.083414+00:00",
+     "seconds": 8.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b7_a1_489wi3al",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b7_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2, \"position_tolerance\": 0.022}, \"rationale\": \"The LIFT target (pick z + 0.3 m) at 0.80-0.85 m radius is near the edge of the arm's reach, so the tool stalls about 2 cm short and times out. Lowering lift_height to 0.2 m puts the target in a better-conditioned part of the workspace, and raising position_tolerance to 0.022 m accepts the observed 0.0203 m residual. grasp_position_tolerance is left at 0.015, so grasp precision is unchanged.\", \"expected_risk\": \"A looser tolerance could slightly reduce placement precision, but the 3 cm goal window should still be met. A lower lift height leaves less clearance over the table, but 0.2 m is well above the 7.58 cm lift requirement.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "sonnet_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b7",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 7,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "LIFT drives the tool to the grasp pose plus lift_height, and at 0.80 m radius that target likely sits near the Panda's reach limit, so the arm settles about 2 cm off and never meets the 0.015 m tolerance. Lowering lift_height from 0.3 to 0.2 moves the target closer to the base while still lifting the cube well above the 7.58 cm threshold. RETREAT also uses this value, but it occurs at the nearby 0.5 m place radius, so it should be easy to reach.",
+   "expected_risk": "If the 2 cm error comes from gravity sag or controller lag rather than reach, this edit will not fix the failure. Less lift clearance during transport could also change trajectories on scenes that already succeed.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:34.509518+00:00",
+     "seconds": 11.3,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b7_a1_47brenmi",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b7_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"LIFT drives the tool to the grasp pose plus lift_height, and at 0.80 m radius that target likely sits near the Panda's reach limit, so the arm settles about 2 cm off and never meets the 0.015 m tolerance. Lowering lift_height from 0.3 to 0.2 moves the target closer to the base while still lifting the cube well above the 7.58 cm threshold. RETREAT also uses this value, but it occurs at the nearby 0.5 m place radius, so it should be easy to reach.\", \"expected_risk\": \"If the 2 cm error comes from gravity sag or controller lag rather than reach, this edit will not fix the failure. Less lift clearance during transport could also change trajectories on scenes that already succeed.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b7",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 7,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The observed LIFT error of 0.0203 m falls below this threshold, allowing advancement if orientation and stability checks also pass. The separate GRASP tolerance remains at 0.015 m, preserving its positioning requirement.",
+   "expected_risk": "Other phases also advance with larger position errors, potentially reducing placement accuracy within the 3 cm scoring limit. Workspace-wide success still requires validation.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:09.509810+00:00",
+     "seconds": 16.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b7_a1_2nvkdrha",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b7_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"The observed LIFT error of 0.0203 m falls below this threshold, allowing advancement if orientation and stability checks also pass. The separate GRASP tolerance remains at 0.015 m, preserving its positioning requirement.\",\"expected_risk\":\"Other phases also advance with larger position errors, potentially reducing placement accuracy within the 3 cm scoring limit. Workspace-wide success still requires validation.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m7",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 7,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase stalls at about 2 cm of steady error near the reach limit, so the non-grasp tolerance has to exceed that. This exact edit (#46) was the best-tested trade-off: it solved 20 extra target scenes and broke none, broke only 2 of the 73 workspace successes, and fixed 8 workspace failures. Grasp-tolerance changes alone had no measurable effect, so the extra override only keeps GRASP slightly tighter than the loosened phases.",
+   "expected_risk": "A looser tolerance also lets DESCEND_PLACE hand off to RELEASE earlier, so a few scenes may leave the cube 3-4.7 cm from the goal. On the earlier panel this cost 2 workspace successes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:46.071325+00:00",
+     "seconds": 11.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m7_a1_7z_8zsb4",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m7_a1.stdout.txt",
+     "final_text": "```json\n{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase stalls at about 2 cm of steady error near the reach limit, so the non-grasp tolerance has to exceed that. This exact edit (#46) was the best-tested trade-off: it solved 20 extra target scenes and broke none, broke only 2 of the 73 workspace successes, and fixed 8 workspace failures. Grasp-tolerance changes alone had no measurable effect, so the extra override only keeps GRASP slightly tighter than the loosened phases.\", \"expected_risk\": \"A looser tolerance also lets DESCEND_PLACE hand off to RELEASE earlier, so a few scenes may leave the cube 3-4.7 cm from the goal. On the earlier panel this cost 2 workspace successes.\"}\n```",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m7",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 7,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase times out with a 2.0 cm error against a 1.5 cm tolerance, so loosening position_tolerance lets the phase converge. The nearly identical earlier edit #46 fixed 20 of 30 target scenes with no new target failures, and it broke only 2 workspace successes while fixing 8 workspace failures. Grasp-only tolerance changes had no effect in earlier runs, so the 0.019 grasp value is likely harmless.",
+   "expected_risk": "A looser tolerance can release or advance with the cube slightly off target, so a couple of workspace scenes could end 3-4.7 cm from the goal. Edit #46 broke 2 workspace successes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:46.520411+00:00",
+     "seconds": 7.5,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m7_a1_uaa2vi3n",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m7_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase times out with a 2.0 cm error against a 1.5 cm tolerance, so loosening position_tolerance lets the phase converge. The nearly identical earlier edit #46 fixed 20 of 30 target scenes with no new target failures, and it broke only 2 workspace successes while fixing 8 workspace failures. Grasp-only tolerance changes had no effect in earlier runs, so the 0.019 grasp value is likely harmless.\", \"expected_risk\": \"A looser tolerance can release or advance with the cube slightly off target, so a couple of workspace scenes could end 3-4.7 cm from the goal. Edit #46 broke 2 workspace successes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m7",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 7,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failure is a LIFT timeout with a 0.0203 m error against the 0.015 m tolerance, so loosening the convergence tolerance lets the phase complete. In memory, edit 46 (this same pair) solved 20 of 20 target scenes that failed, with no newly failed target scenes, and broke only 2 of 73 workspace successes while fixing 8 of 17 workspace failures. It has the best target-to-breakage ratio of the 50 recorded edits.",
+   "expected_risk": "A looser tolerance can advance a phase while the tool is up to 3 cm off target, which is the same error mode that broke 191 workspace runs in memory and could push the final placement past the 3.0 cm scoring limit. The 2-of-73 breakage figure comes from a single panel, so the workspace result may not hold on new scenes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:45.851739+00:00",
+     "seconds": 12.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m7_a1_8anqbw6n",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m7_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The failure is a LIFT timeout with a 0.0203 m error against the 0.015 m tolerance, so loosening the convergence tolerance lets the phase complete. In memory, edit 46 (this same pair) solved 20 of 20 target scenes that failed, with no newly failed target scenes, and broke only 2 of 73 workspace successes while fixing 8 of 17 workspace failures. It has the best target-to-breakage ratio of the 50 recorded edits.\", \"expected_risk\": \"A looser tolerance can advance a phase while the tool is up to 3 cm off target, which is the same error mode that broke 191 workspace runs in memory and could push the final placement past the 3.0 cm scoring limit. The 2-of-73 breakage figure comes from a single panel, so the workspace result may not hold on new scenes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m7",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 7,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "This puts the LIFT convergence threshold 1.7 mm above the observed 0.0203 m residual, allowing advancement if orientation and stability checks also pass. It relaxes tolerance less than the tested 0.025\u20130.033 m edits while preserving the separate GRASP tolerance.",
+   "expected_risk": "The tolerance also affects placement and RELEASE, so premature advancement could break previously successful scenes under the 3 cm scoring limit. This untested value cannot guarantee zero regressions.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:25.651459+00:00",
+     "seconds": 15.1,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m7_a1_w4xzczlu",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m7_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"This puts the LIFT convergence threshold 1.7 mm above the observed 0.0203 m residual, allowing advancement if orientation and stability checks also pass. It relaxes tolerance less than the tested 0.025\u20130.033 m edits while preserving the separate GRASP tolerance.\",\"expected_risk\":\"The tolerance also affects placement and RELEASE, so premature advancement could break previously successful scenes under the 3 cm scoring limit. This untested value cannot guarantee zero regressions.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_b8",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "blind",
+   "sample": 8,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At a 0.80 m pick radius the LIFT target (0.3 m above the cube) puts the wrist well above shoulder height, near the edge of the Panda's reach, so the arm settles 2 cm short and LIFT times out. Lowering lift_height to 0.2 m brings the wrist closer to shoulder height and back into the reachable workspace, while still lifting the cube far above the 7.58 cm threshold. The DESCEND phases at this radius already converge, which suggests lower targets are reachable here.",
+   "expected_risk": "RETREAT at the place pose also uses lift_height, so the gripper clears the released cube by 20 cm instead of 30 cm, which should still be enough for the 8 cm release check. If APPROACH_PLACE from the lower lift pose swings the cube differently, some mid-range scenes could behave slightly differently.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:57.162635+00:00",
+     "seconds": 13.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_b8_a1_c8d74gl9",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_b8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"At a 0.80 m pick radius the LIFT target (0.3 m above the cube) puts the wrist well above shoulder height, near the edge of the Panda's reach, so the arm settles 2 cm short and LIFT times out. Lowering lift_height to 0.2 m brings the wrist closer to shoulder height and back into the reachable workspace, while still lifting the cube far above the 7.58 cm threshold. The DESCEND phases at this radius already converge, which suggests lower targets are reachable here.\", \"expected_risk\": \"RETREAT at the place pose also uses lift_height, so the gripper clears the released cube by 20 cm instead of 30 cm, which should still be enough for the 8 cm release check. If APPROACH_PLACE from the lower lift pose swings the cube differently, some mid-range scenes could behave slightly differently.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_b8",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "blind",
+   "sample": 8,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.22,
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At 0.80 m reach the LIFT target 0.3 m above the pick pose is at the edge of the arm's workspace, so the tool stalls at 0.0203 m error and never meets the 0.015 m tolerance. Lowering lift_height to 0.22 puts the target closer to a reachable pose, and raising position_tolerance to 0.025 accepts the residual error. grasp_position_tolerance stays at 0.015, so the grasp keeps its precision.",
+   "expected_risk": "A looser tolerance in the approach and descend phases could slightly reduce alignment before the grasp, though the separate GRASP tolerance limits this. A lower lift and retreat height reduces the clearance over the table and other objects, but 0.22 m is still well above the 7.58 cm lift threshold.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:54.002388+00:00",
+     "seconds": 7.7,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_b8_a1_6x2rojym",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_b8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.025, \"lift_height\": 0.22}, \"rationale\": \"At 0.80 m reach the LIFT target 0.3 m above the pick pose is at the edge of the arm's workspace, so the tool stalls at 0.0203 m error and never meets the 0.015 m tolerance. Lowering lift_height to 0.22 puts the target closer to a reachable pose, and raising position_tolerance to 0.025 accepts the residual error. grasp_position_tolerance stays at 0.015, so the grasp keeps its precision.\", \"expected_risk\": \"A looser tolerance in the approach and descend phases could slightly reduce alignment before the grasp, though the separate GRASP tolerance limits this. A lower lift and retreat height reduces the clearance over the table and other objects, but 0.22 m is still well above the 7.58 cm lift threshold.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": null,
+   "run": true,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_b8",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "blind",
+   "sample": 8,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "lift_height": 0.2
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT target is the pick pose raised by lift_height, and at 0.80 m radius the arm likely cannot hold the 0.3 m-high point within 0.015 m, which explains the 0.0203 m stall. Lowering the offset to 0.2 m moves the target into a more reachable region while still clearing the cube well above the 7.58 cm threshold. This leaves position_tolerance and grasp_position_tolerance unchanged, so approach and grasp precision are not loosened.",
+   "expected_risk": "Lower carry and retreat clearance could let the arm drag the cube or hit nearby objects during RETREAT, and this is untested because I could not run the simulation. If the failure is a control-limit issue rather than reach, this edit may not converge in LIFT either.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:56:57.975228+00:00",
+     "seconds": 10.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_b8_a1_9xnhciwx",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_b8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"lift_height\": 0.2}, \"rationale\": \"The LIFT target is the pick pose raised by lift_height, and at 0.80 m radius the arm likely cannot hold the 0.3 m-high point within 0.015 m, which explains the 0.0203 m stall. Lowering the offset to 0.2 m moves the target into a more reachable region while still clearing the cube well above the 7.58 cm threshold. This leaves position_tolerance and grasp_position_tolerance unchanged, so approach and grasp precision are not loosened.\", \"expected_risk\": \"Lower carry and retreat clearance could let the arm drag the cube or hit nearby objects during RETREAT, and this is untested because I could not run the simulation. If the failure is a control-limit issue rather than reach, this edit may not converge in LIFT either.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_b8",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "blind",
+   "sample": 8,
+   "prompt_sha256": "7edd5be876c3821a3e4983090584f20ccd989fda888c2be618542eecb69aced1",
+   "overrides": {
+    "position_tolerance": 0.025
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability checks also pass. The separate GRASP tolerance remains 0.015 m.",
+   "expected_risk": "Other phases also advance with larger position errors, potentially reducing placement accuracy under the 0.03 m goal criterion. Success across the workspace still requires testing.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:40.785028+00:00",
+     "seconds": 8.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_b8_a1_l9cru130",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_b8_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.025},\"rationale\":\"A 0.025 m tolerance exceeds the observed 0.0203 m LIFT error, allowing advancement if orientation and stability checks also pass. The separate GRASP tolerance remains 0.015 m.\",\"expected_risk\":\"Other phases also advance with larger position errors, potentially reducing placement accuracy under the 0.03 m goal criterion. Success across the workspace still requires testing.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "gpt_b1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "opus_m8",
+   "agent": "claude-opus",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "opus",
+   "condition": "memory",
+   "sample": 8,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "At the edge of reach the LIFT phase settles about 2 cm off target, so it never meets the 1.5 cm tolerance and times out. Raising position_tolerance to 3 cm lets those phases converge; in earlier tests this exact edit (#46) was the best on record, with +20/-0 on target scenes and only 2 workspace successes broken. grasp_position_tolerance has never changed any outcome, so it stays at 0.019 to reproduce that tested setup exactly.",
+   "expected_risk": "A looser tolerance in DESCEND_PLACE and RELEASE may let the cube be released up to about 3 cm off the goal, which can push a few borderline workspace scenes past the 3 cm scoring limit. History suggests this costs about 2-4 scenes.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:58:10.608068+00:00",
+     "seconds": 14.2,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\opus_m8_a1_kdk_zv17",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/opus_m8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"At the edge of reach the LIFT phase settles about 2 cm off target, so it never meets the 1.5 cm tolerance and times out. Raising position_tolerance to 3 cm lets those phases converge; in earlier tests this exact edit (#46) was the best on record, with +20/-0 on target scenes and only 2 workspace successes broken. grasp_position_tolerance has never changed any outcome, so it stays at 0.019 to reproduce that tested setup exactly.\", \"expected_risk\": \"A looser tolerance in DESCEND_PLACE and RELEASE may let the cube be released up to about 3 cm off the goal, which can push a few borderline workspace scenes past the 3 cm scoring limit. History suggests this costs about 2-4 scenes.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "sonnet_m8",
+   "agent": "claude-sonnet",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "sonnet",
+   "condition": "memory",
+   "sample": 8,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The LIFT phase times out with a 2.0 cm error against a 1.5 cm tolerance at far reach, so loosening position_tolerance lets the phase converge. The same pair of values was tested earlier (edit 46) and fixed 20 of 30 target scenes with no new target failures. It also fixed 8 workspace failures and broke only 2 workspace successes, the best trade-off in memory.",
+   "expected_risk": "A looser tolerance can release the cube slightly off target, so about 2 of the 73 workspace successes may end more than 3 cm from the goal. About 10 target scenes may still fail.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:01.739417+00:00",
+     "seconds": 8.4,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\sonnet_m8_a1_uy0dgvii",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/sonnet_m8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The LIFT phase times out with a 2.0 cm error against a 1.5 cm tolerance at far reach, so loosening position_tolerance lets the phase converge. The same pair of values was tested earlier (edit 46) and fixed 20 of 30 target scenes with no new target failures. It also fixed 8 workspace failures and broke only 2 workspace successes, the best trade-off in memory.\", \"expected_risk\": \"A looser tolerance can release the cube slightly off target, so about 2 of the 73 workspace successes may end more than 3 cm from the goal. About 10 target scenes may still fail.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-sonnet-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "haiku_m8",
+   "agent": "claude-haiku",
+   "vendor": "Anthropic",
+   "cli": "claude",
+   "model_requested": "haiku",
+   "condition": "memory",
+   "sample": 8,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.03,
+    "grasp_position_tolerance": 0.019
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "The failing LIFT phase stalls at a 0.0203 m error against the 0.015 m tolerance, so loosening position_tolerance to 0.03 lets that phase converge. Keeping grasp_position_tolerance at 0.019 limits the change to GRASP, which is unaffected by the LIFT stall. In the earlier panel this pair solved 20 of 20 target scenes and broke 2 of 73 workspace successes while fixing 8 of 17 workspace failures.",
+   "expected_risk": "The looser tolerance may leave the cube 3.0 to 4.7 cm from the goal in some runs, which fails the 3 cm final-placement check. The two workspace successes that broke in the earlier panel may not be the same scenes in the new test.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:08.330948+00:00",
+     "seconds": 5.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\haiku_m8_a1_y7kzwus1",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/haiku_m8_a1.stdout.txt",
+     "final_text": "{\"overrides\": {\"position_tolerance\": 0.03, \"grasp_position_tolerance\": 0.019}, \"rationale\": \"The failing LIFT phase stalls at a 0.0203 m error against the 0.015 m tolerance, so loosening position_tolerance to 0.03 lets that phase converge. Keeping grasp_position_tolerance at 0.019 limits the change to GRASP, which is unaffected by the LIFT stall. In the earlier panel this pair solved 20 of 20 target scenes and broke 2 of 73 workspace successes while fixing 8 of 17 workspace failures.\", \"expected_risk\": \"The looser tolerance may leave the cube 3.0 to 4.7 cm from the goal in some runs, which fails the 3 cm final-placement check. The two workspace successes that broke in the earlier panel may not be the same scenes in the new test.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [
+      "claude-haiku-5-5"
+     ],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "opus_m1",
+   "run": false,
+   "over_cap": false
+  },
+  {
+   "id": "gpt_m8",
+   "agent": "gpt",
+   "vendor": "OpenAI",
+   "cli": "codex",
+   "model_requested": "gpt-6-astra",
+   "condition": "memory",
+   "sample": 8,
+   "prompt_sha256": "459a574c4c8520d11b992bc5361721fbe0647ee552d4ccbba4bf9a066080902c",
+   "overrides": {
+    "position_tolerance": 0.022
+   },
+   "excluded": false,
+   "exclusion_reason": null,
+   "rationale": "This clears the observed 0.0203 m LIFT error with 1.7 mm of margin. It relaxes convergence less than the tested 0.025\u20130.033 m edits that substantially improved target success but broke workspace successes. GRASP retains its separate 0.015 m tolerance.",
+   "expected_risk": "This untested value also loosens DESCEND_PLACE and RELEASE convergence, potentially causing placement errors beyond the 3 cm scoring limit. Preserving all existing successes is not guaranteed.",
+   "attempts": [
+    {
+     "started_utc": "2026-12-11T04:57:49.175686+00:00",
+     "seconds": 13.8,
+     "exit_code": 0,
+     "workdir": "C:\\Users\\Jonat\\AppData\\Local\\Temp\\ext3_agent_sandbox\\gpt_m8_a1_9ihpz0h7",
+     "workdir_empty_after": true,
+     "transcript": "transcripts/gpt_m8_a1.stdout.txt",
+     "final_text": "{\"overrides\":{\"position_tolerance\":0.022},\"rationale\":\"This clears the observed 0.0203 m LIFT error with 1.7 mm of margin. It relaxes convergence less than the tested 0.025\u20130.033 m edits that substantially improved target success but broke workspace successes. GRASP retains its separate 0.015 m tolerance.\",\"expected_risk\":\"This untested value also loosens DESCEND_PLACE and RELEASE convergence, potentially causing placement errors beyond the 3 cm scoring limit. Preserving all existing successes is not guaranteed.\"}",
+     "information_tool_calls": 0,
+     "models_reported": [],
+     "cli_error": null,
+     "valid": true,
+     "invalid_reason": null
+    }
+   ],
+   "noop": null,
+   "duplicate_of": "haiku_b2",
+   "run": false,
+   "over_cap": false
+  }
+ ]
+}
